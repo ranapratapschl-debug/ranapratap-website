@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local photo copies (run scripts/generate-gallery.js to regenerate)
+/public/photos/
+
+# Enquiry data
+/data/
