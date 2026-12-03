@@ -25,7 +25,6 @@
    RESET
 ───────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
-* { margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 img  { display: block; }
 
@@ -43,7 +42,7 @@ body {
 /* ─────────────────────────────────────────
    TYPOGRAPHY
 ───────────────────────────────────────── */
-.font-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important; }
+.font-serif { font-family: 'Inter', system-ui, sans-serif !important; }
 .font-sans  { font-family: 'Inter', system-ui, sans-serif !important; }
 
 /* ─────────────────────────────────────────
@@ -98,7 +97,7 @@ body {
    HEADINGS
 ───────────────────────────────────────── */
 .section-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 700;
   line-height: 1.2;
@@ -402,7 +401,7 @@ body {
 
 /* ── Fix font for all body text ── */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 p, span, a, button, input, textarea, select, label, li, td, th {
   font-family: 'Inter', system-ui, sans-serif;

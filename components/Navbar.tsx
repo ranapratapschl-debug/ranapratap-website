@@ -67,7 +67,7 @@ export default function Navbar() {
       <div style={{ background: NAVY, color: "rgba(255,255,255,0.80)", fontSize: "12px", fontFamily: "Inter,system-ui,sans-serif" }}>
         <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           {/* Left */}
-          <div style={{ display: "flex", gap: "24px" }}>
+          <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
             <span>📍 Ghaziabad, Uttar Pradesh</span>
             <span style={{ opacity: 0.3 }}>|</span>
             <span>🕐 Mon–Sat: 8:00 AM – 2:30 PM</span>
@@ -121,7 +121,7 @@ export default function Navbar() {
             </Link>
 
             {/* ── DESKTOP NAV LINKS ── */}
-            <div className="nav-desktop" style={{ display: "flex", alignItems: "center", gap: "2px" }}>
+            <div className="nav-desktop" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
               {NAV.map((link) => {
                 const isActive = pathname === link.href || (link.children?.some(c => c.href === pathname));
                 const isAdmissions = link.label === "Admissions";
@@ -137,7 +137,7 @@ export default function Navbar() {
                     <button
                       style={{
                         display: "flex", alignItems: "center", gap: "4px",
-                        padding: "7px 13px", borderRadius: "6px",
+                        padding: "9px 16px", borderRadius: "8px",
                         background: isActive ? `${NAVY}10` : "transparent",
                         border: "none", cursor: "pointer",
                         fontSize: "13.5px", fontWeight: isActive ? 600 : 500,
@@ -207,7 +207,7 @@ export default function Navbar() {
                     href={link.href}
                     style={{
                       display: "inline-block",
-                      padding: isAdmissions ? "7px 16px" : "7px 13px",
+                      padding: isAdmissions ? "10px 20px" : "9px 16px",
                       borderRadius: isAdmissions ? "6px" : "6px",
                       fontSize: "13.5px",
                       fontWeight: isActive || isAdmissions ? 600 : 500,
