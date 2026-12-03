@@ -73,8 +73,8 @@ export default function BulletinManager({ token }: { token: string }) {
       ) : (
         <div className="bg-white rounded-xl border border-gray-100 p-5 mb-6 space-y-3">
           {messages.map((m, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-gray-400 w-20 shrink-0">Message {i + 1}</span>
+            <div key={i} className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+              <span className="text-xs font-semibold text-gray-400 w-full sm:w-20 shrink-0">Message {i + 1}</span>
               <input
                 type="text"
                 value={m}
@@ -82,7 +82,7 @@ export default function BulletinManager({ token }: { token: string }) {
                 onChange={(e) => update(i, e.target.value)}
                 placeholder="e.g. School will remain closed on 15 August"
                 aria-label={`Message ${i + 1}`}
-                className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#E99A35]"
+                className="flex-1 min-w-0 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#E99A35]"
               />
               <button type="button" onClick={() => move(i, -1)} disabled={i === 0}
                 aria-label="Move up" className="p-1.5 text-gray-400 hover:text-[#142B4A] disabled:opacity-30">

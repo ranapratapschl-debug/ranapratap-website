@@ -151,7 +151,7 @@ export default function GalleryClient({ photos, categories }: Props) {
           </div>
 
           <button
-            className="absolute left-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white z-10 transition-colors"
+            className="absolute left-2 sm:left-4 bottom-6 sm:bottom-auto w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white z-10 transition-colors"
             onClick={(e) => { e.stopPropagation(); prev(); }}
             aria-label="Previous"
           >
@@ -159,7 +159,7 @@ export default function GalleryClient({ photos, categories }: Props) {
           </button>
 
           <div
-            className="relative max-w-5xl w-full px-20"
+            className="relative max-w-5xl w-full px-3 sm:px-20"
             style={{ maxHeight: "85vh" }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -182,7 +182,7 @@ export default function GalleryClient({ photos, categories }: Props) {
           </div>
 
           <button
-            className="absolute right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white z-10 transition-colors"
+            className="absolute right-2 sm:right-4 bottom-6 sm:bottom-auto w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white z-10 transition-colors"
             onClick={(e) => { e.stopPropagation(); next(); }}
             aria-label="Next"
           >

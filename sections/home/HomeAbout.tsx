@@ -39,7 +39,7 @@ export default function HomeAbout() {
           <div
             className="bg-white"
             style={{
-              padding: "26px 32px",
+              padding: "clamp(20px, 4vw, 26px) clamp(18px, 4vw, 32px)",
               borderRadius: "8px",
               boxShadow: "0 10px 50px rgba(20,43,74,0.10)",
             }}

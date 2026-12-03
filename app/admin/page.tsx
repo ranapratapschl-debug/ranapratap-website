@@ -55,7 +55,7 @@ export default function AdminPage() {
   if (!loggedIn) {
     return (
       <div className="min-h-screen bg-[#142B4A] flex items-center justify-center p-6">
-        <div className="bg-white rounded-2xl p-10 w-full max-w-sm shadow-xl">
+        <div className="bg-white rounded-2xl p-6 sm:p-10 w-full max-w-sm shadow-xl">
           <div className="text-center mb-8">
             <div className="relative w-16 h-16 mx-auto mb-4">
               <Image
@@ -104,9 +104,9 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <aside className="w-60 bg-[#142B4A] min-h-screen flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row">
+      {/* Sidebar (top bar on phones) */}
+      <aside className="w-full md:w-60 bg-[#142B4A] md:min-h-screen flex flex-col shrink-0">
         <div className="p-5 border-b border-white/10 flex items-center gap-3">
           <div className="relative w-9 h-9 shrink-0">
             <Image
@@ -121,7 +121,7 @@ export default function AdminPage() {
             <div className="text-white/40 text-xs mt-0.5">Management Panel</div>
           </div>
         </div>
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 p-2 md:p-4 flex md:flex-col gap-1 overflow-x-auto">
           {[
             { id: "highlights", label: "Homepage Images", Icon: Images, count: null },
             { id: "bulletin", label: "Bulletin", Icon: Megaphone, count: null },
@@ -132,7 +132,7 @@ export default function AdminPage() {
             <button
               key={id}
               onClick={() => setActiveTab(id)}
-              className={`w-full flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`shrink-0 md:w-full flex items-center justify-between gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === id
                   ? "bg-[#E99A35] text-white"
                   : "text-white/70 hover:bg-white/8 hover:text-white"
@@ -154,7 +154,7 @@ export default function AdminPage() {
             </button>
           ))}
         </nav>
-        <div className="p-4 border-t border-white/10">
+        <div className="p-2 md:p-4 border-t border-white/10">
           <button
             onClick={() => setLoggedIn(false)}
             className="w-full flex items-center gap-2.5 px-4 py-2.5 text-white/60 hover:text-white text-sm transition-colors"
@@ -166,7 +166,7 @@ export default function AdminPage() {
       </aside>
 
       {/* Main */}
-      <main className="flex-1 p-8">
+      <main className="flex-1 min-w-0 p-4 sm:p-8">
         {activeTab === "highlights" && <HighlightsManager token={token} />}
         {activeTab === "bulletin" && <BulletinManager token={token} />}
 
@@ -180,7 +180,7 @@ export default function AdminPage() {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
               {[
                 { label: "Total", value: enquiries.length, color: "bg-[#142B4A]" },
                 {
@@ -210,8 +210,8 @@ export default function AdminPage() {
                 <p className="text-gray-400">No enquiries received yet.</p>
               </div>
             ) : (
-              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-                <table className="w-full">
+              <div className="bg-white rounded-xl border border-gray-100 overflow-x-auto">
+                <table className="w-full min-w-[640px]">
                   <thead>
                     <tr className="bg-gray-50 border-b border-gray-100">
                       <th className="text-left p-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">

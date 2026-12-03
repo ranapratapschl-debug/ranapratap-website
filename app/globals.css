@@ -25,8 +25,17 @@
    RESET
 ───────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-img  { display: block; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img  { display: block; max-width: 100%; }
+video, iframe, svg { max-width: 100%; }
+
+/* iOS Safari zooms the page when a focused field's font is under 16px */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* Long words/URLs (emails, addresses) must not push the page sideways on phones */
+p, li, td, a, span, h1, h2, h3, h4 { overflow-wrap: break-word; }
 
 body {
   background: var(--white);
@@ -229,6 +238,10 @@ body {
   position: relative;
   overflow: hidden;
 }
+@media (max-width: 768px) {
+  .page-hero { padding: 64px 0 64px; }
+  .fee-table th, .fee-table td { padding: 11px 14px; }
+}
 .page-hero::before {
   content: '';
   position: absolute; top: -40%; right: -8%;
@@ -272,7 +285,7 @@ body {
 /* ─────────────────────────────────────────
    FEE TABLE
 ───────────────────────────────────────── */
-.fee-table            { border-collapse: collapse; width: 100%; }
+.fee-table            { border-collapse: collapse; width: 100%; min-width: 680px; } /* scrolls sideways on phones */
 .fee-table th         { background: var(--navy); color: #fff; padding: 14px 20px; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
 .fee-table td         { padding: 13px 20px; border-bottom: 1px solid rgba(20,43,74,0.08); font-size: 14px; color: var(--charcoal); }
 .fee-table tr:nth-child(even) td { background: rgba(20,43,74,0.025); }
@@ -390,14 +403,19 @@ body {
 .section-padding { padding-block: 80px; }
 @media (max-width: 768px) { .section-padding { padding-block: 56px; } }
 
-/* ── Navbar responsive helpers (pure CSS, no Tailwind needed) ── */
+/* ── Navbar responsive helpers (pure CSS, no Tailwind needed) ──
+   The full menu (logo + 8 links) needs ~1150px, so tablets and small laptops get the drawer. */
 .nav-desktop   { display: none; }
 .mobile-toggle { display: flex; }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .nav-desktop   { display: flex; }
   .mobile-toggle { display: none; }
 }
+
+/* Top utility bar: hide the less important items as the screen narrows */
+@media (max-width: 767px) { .topbar-hide-sm { display: none !important; } }
+@media (max-width: 479px) { .topbar-hide-xs { display: none !important; } }
 
 /* ── Fix font for all body text ── */
 h1, h2, h3, h4, h5, h6 {
@@ -524,6 +542,13 @@ p, span, a, button, input, textarea, select, label, li, td, th {
 .hero-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.06); }
 .hero-arrow--left  { left: 16px; }
 .hero-arrow--right { right: 16px; }
+@media (max-width: 640px) {
+  .hero-arrow { width: 34px; height: 34px; }
+  .hero-arrow svg { width: 20px; height: 20px; }
+  .hero-arrow--left  { left: 8px; }
+  .hero-arrow--right { right: 8px; }
+  .hero-dots { bottom: 10px; }
+}
 .hero-dots {
   position: absolute;
   bottom: 16px;

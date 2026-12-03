@@ -61,7 +61,7 @@ export default function AdmissionForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-white rounded-2xl p-12 border border-[#142B4A]/8 text-center">
+      <div className="bg-white rounded-2xl p-6 sm:p-12 border border-[#142B4A]/8 text-center">
         <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-8 h-8 text-green-600" />
         </div>

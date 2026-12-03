@@ -113,7 +113,7 @@ export default function ContactPage() {
             {/* Contact form */}
             <div className="lg:col-span-2">
               {submitted ? (
-                <div className="bg-white rounded-2xl p-12 border border-[#142B4A]/8 text-center h-full flex flex-col items-center justify-center">
+                <div className="bg-white rounded-2xl p-6 sm:p-12 border border-[#142B4A]/8 text-center h-full flex flex-col items-center justify-center">
                   <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-5">
                     <CheckCircle className="w-8 h-8 text-green-600" />
                   </div>
@@ -125,7 +125,7 @@ export default function ContactPage() {
                   </p>
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl p-8 border border-[#142B4A]/8">
+                <div className="bg-white rounded-2xl p-5 sm:p-8 border border-[#142B4A]/8">
                   <h2 className="font-serif text-xl font-bold text-[#142B4A] mb-6">
                     Send a Message
                   </h2>
@@ -221,8 +221,8 @@ export default function ContactPage() {
           </div>
 
           {/* Map placeholder */}
-          <div className="mt-10 rounded-2xl overflow-hidden border border-[#142B4A]/12 bg-[#315C46]/10 h-72 flex items-center justify-center">
-            <div className="text-center">
+          <div className="mt-10 rounded-2xl overflow-hidden border border-[#142B4A]/12 bg-[#315C46]/10 h-56 sm:h-72 flex items-center justify-center">
+            <div className="text-center px-4">
               <MapPin className="w-10 h-10 text-[#142B4A]/30 mx-auto mb-3" />
               <p className="text-[#252B32]/50 text-sm">
                 Google Maps embed will appear here once the school address is confirmed.

@@ -39,7 +39,7 @@ export default function PageHero({ eyebrow, title, subtitle, crumbs }: PageHeroP
           </span>
         )}
 
-        <h1 className="text-white font-serif text-3xl md:text-4xl lg:text-5xl font-bold max-w-3xl leading-tight">
+        <h1 className="text-white font-serif text-[28px] sm:text-3xl md:text-4xl lg:text-5xl font-bold max-w-3xl leading-tight">
           {title}
         </h1>
 

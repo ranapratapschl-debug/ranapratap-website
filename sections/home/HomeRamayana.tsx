@@ -31,7 +31,7 @@ export default function HomeRamayana() {
               everyday school experience. Through storytelling, performances and guided discussions,
               students discover values that no textbook can teach.
             </p>
-            <div className="grid grid-cols-2 gap-3 mb-8">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mb-8">
               {VALUES.map((v) => (
                 <div
                   key={v.title}
@@ -50,13 +50,13 @@ export default function HomeRamayana() {
           {/* Visual panel */}
           <div className="relative">
             <div
-              className="rounded-2xl overflow-hidden h-96 relative"
+              className="rounded-2xl overflow-hidden h-72 sm:h-96 relative"
               style={{
                 background: "linear-gradient(135deg, #E99A35 0%, #c47d1c 50%, #142B4A 100%)",
               }}
             >
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
-                <div className="text-6xl mb-6">🏹</div>
+                <div className="text-5xl sm:text-6xl mb-4 sm:mb-6">🏹</div>
                 <h3 className="text-white font-serif text-2xl font-bold mb-4">
                   Ramayana Cultural Programme
                 </h3>

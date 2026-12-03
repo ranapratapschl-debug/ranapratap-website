@@ -65,17 +65,17 @@ export default function Navbar() {
           TOP UTILITY BAR  (like DLF's green bar)
       ════════════════════════════════════ */}
       <div style={{ background: NAVY, color: "rgba(255,255,255,0.80)", fontSize: "12px", fontFamily: "Inter,system-ui,sans-serif" }}>
-        <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 16px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
           {/* Left */}
-          <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-            <span>📍 Lohia Nagar, Ghaziabad</span>
-            <span style={{ opacity: 0.3 }}>|</span>
-            <span>🕐 Mon–Sat: 8:00 AM – 2:30 PM</span>
+          <div style={{ display: "flex", gap: "20px", alignItems: "center", whiteSpace: "nowrap", minWidth: 0 }}>
+            <span className="topbar-hide-xs">📍 Lohia Nagar, Ghaziabad</span>
+            <span className="topbar-hide-sm" style={{ opacity: 0.3 }}>|</span>
+            <span className="topbar-hide-sm">🕐 Mon–Sat: 8:00 AM – 2:30 PM</span>
           </div>
           {/* Right */}
-          <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-            <a href="tel:+91" style={{ color: "rgba(255,255,255,0.75)", textDecoration: "none" }}>📞 Contact</a>
-            <span style={{ opacity: 0.3 }}>|</span>
+          <div style={{ display: "flex", gap: "16px", alignItems: "center", whiteSpace: "nowrap", marginLeft: "auto" }}>
+            <a href="/contact" className="topbar-hide-sm" style={{ color: "rgba(255,255,255,0.75)", textDecoration: "none" }}>📞 Contact</a>
+            <span className="topbar-hide-sm" style={{ opacity: 0.3 }}>|</span>
             <span
               style={{
                 background: GOLD, color: "#fff",
@@ -102,19 +102,19 @@ export default function Navbar() {
           fontFamily: "Inter,system-ui,sans-serif",
         }}
       >
-        <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "68px" }}>
+        <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 clamp(12px, 3vw, 24px)" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "68px", gap: "8px" }}>
 
             {/* ── LOGO ── */}
             <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", flexShrink: 0 }}>
-              <div style={{ position: "relative", width: "52px", height: "52px", borderRadius: "50%", overflow: "hidden", flexShrink: 0, border: `2px solid ${GOLD}`, boxShadow: "0 2px 10px rgba(233,154,53,0.25)" }}>
+              <div style={{ position: "relative", width: "clamp(42px, 11vw, 52px)", height: "clamp(42px, 11vw, 52px)", borderRadius: "50%", overflow: "hidden", flexShrink: 0, border: `2px solid ${GOLD}`, boxShadow: "0 2px 10px rgba(233,154,53,0.25)" }}>
                 <Image src="/logo-emblem.png" alt="School emblem" fill sizes="52px" style={{ objectFit: "cover" }} priority />
               </div>
               <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
-                <span style={{ fontWeight: 700, fontSize: "15px", color: NAVY, letterSpacing: "-0.01em" }}>
+                <span style={{ fontWeight: 700, fontSize: "clamp(13px, 3.8vw, 15px)", color: NAVY, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>
                   Rana Pratap Hr Sec School
                 </span>
-                <span style={{ fontWeight: 500, fontSize: "10px", color: GOLD, textTransform: "uppercase", letterSpacing: "0.12em", marginTop: "2px" }}>
+                <span style={{ fontWeight: 500, fontSize: "clamp(8.5px, 2.5vw, 10px)", color: GOLD, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: "2px", whiteSpace: "nowrap" }}>
                   English Medium · Ghaziabad
                 </span>
               </div>
@@ -327,7 +327,7 @@ export default function Navbar() {
         }
         .nav-desktop { display: none; }
         .mobile-toggle { display: flex; }
-        @media (min-width: 1024px) {
+        @media (min-width: 1200px) {
           .nav-desktop   { display: flex !important; }
           .mobile-toggle { display: none !important; }
         }

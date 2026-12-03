@@ -20,22 +20,20 @@ export default function HomeGallery({ photos }: Props) {
           subtitle="Moments of learning, celebration, creativity and togetherness from across the year."
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3 auto-rows-[120px] sm:auto-rows-[160px]">
           {preview.map((photo, i) => (
             <div
               key={photo.id}
               className={`relative overflow-hidden rounded-xl group ${
-                i === 0 ? "md:col-span-1 md:row-span-2" : ""
+                i === 0 ? "col-span-2 row-span-2 md:col-span-1" : ""
               }`}
-              style={{
-                height: i === 0 ? "340px" : "160px",
-                background: "linear-gradient(135deg, #315C46 0%, #142B4A 100%)",
-              }}
+              style={{ background: "linear-gradient(135deg, #315C46 0%, #142B4A 100%)" }}
             >
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
+                sizes={i === 0 ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 50vw, 33vw"}
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">

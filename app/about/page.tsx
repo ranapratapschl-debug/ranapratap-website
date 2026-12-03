@@ -79,7 +79,7 @@ export default function AboutPage() {
       <section className="section-padding bg-[#142B4A]">
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white/8 border border-white/12 rounded-2xl p-10">
+            <div className="bg-white/8 border border-white/12 rounded-2xl p-6 sm:p-10">
               <div className="w-12 h-12 rounded-full bg-[#E99A35]/20 flex items-center justify-center mb-6">
                 <span className="text-2xl">🎯</span>
               </div>
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 rooted in Indian heritage and prepared for the demands of modern life.
               </p>
             </div>
-            <div className="bg-white/8 border border-white/12 rounded-2xl p-10">
+            <div className="bg-white/8 border border-white/12 rounded-2xl p-6 sm:p-10">
               <div className="w-12 h-12 rounded-full bg-[#E99A35]/20 flex items-center justify-center mb-6">
                 <span className="text-2xl">🌱</span>
               </div>
