@@ -1,2 +1,0 @@
-ERROR Unexpected end of JSON input
-DONE

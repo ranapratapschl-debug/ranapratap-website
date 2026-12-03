@@ -3,8 +3,6 @@ import HomeAbout from "@/sections/home/HomeAbout";
 import HomeWelcome from "@/sections/home/HomeWelcome";
 import HomePhilosophy from "@/sections/home/HomePhilosophy";
 import HomeStats from "@/sections/home/HomeStats";
-import HomeWellness from "@/sections/home/HomeWellness";
-import HomeMeditation from "@/sections/home/HomeMeditation";
 import HomeRamayana from "@/sections/home/HomeRamayana";
 import HomeFacilities from "@/sections/home/HomeFacilities";
 import HomeNotices from "@/sections/home/HomeNotices";
@@ -24,8 +22,6 @@ export default function HomePage() {
       <HomeStats />
       <HomeWelcome />
       <HomePhilosophy />
-      <HomeWellness />
-      <HomeMeditation />
       <HomeRamayana />
       <HomeFacilities />
       <HomeNotices />
