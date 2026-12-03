@@ -43,6 +43,47 @@ export const FOUNDER_MESSAGE = {
   ],
 };
 
+/** "From Mentor Desk" — quotes from the school's leadership. Add `image: "/file.jpg"` to show a photo. */
+export const MENTORS: { role: string; name: string; title: string; quote: string; image?: string }[] = [
+  {
+    role: "Founder",
+    name: "Late Shri Thakur Vikram Singh",
+    title: "Founder",
+    quote: "I give all my blessings to the staff, students, parents and all those associated with our school.",
+    image: "/founder.jpg",
+  },
+  {
+    role: "Founder",
+    name: "Late Shri Sanjay Singh",
+    title: "Founder",
+    quote: "Teachers open the door, but you must enter by yourself.",
+  },
+  {
+    role: "Vice President",
+    name: "Dr. Prashant Kumar Singh",
+    title: "Vice President",
+    quote: "Live as if you were to die tomorrow. Learn as if you were to live forever.",
+  },
+  {
+    role: "Director",
+    name: "Dr. Rohit Sharma",
+    title: "Director",
+    quote: "RPHSS is an institution providing effective leadership.",
+  },
+  {
+    role: "Chairman",
+    name: "Mr. Bhanu Pratap Singh",
+    title: "Chairman",
+    quote: "Education is the most powerful weapon which you can use to change the world.",
+  },
+  {
+    role: "Principal's Message",
+    name: "Mrs. Poonam Sishodia",
+    title: "Principal",
+    quote: "Education is one thing no one can take away from you.",
+  },
+];
+
 export const NOTICES = [
   {
     id: "1",
