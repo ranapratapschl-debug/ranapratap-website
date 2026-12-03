@@ -1,4 +1,4 @@
-import { put, list, del } from "@vercel/blob";
+import { put, list, del, get } from "@vercel/blob";
 import { promises as fs } from "fs";
 import path from "path";
 import { randomBytes, timingSafeEqual } from "crypto";
@@ -30,6 +30,15 @@ export const MAX_HIGHLIGHTS = 12;
 
 const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 
+// Must match the Blob store's access type. Private stores are served via /api/highlights/image.
+const blobAccess = (): "public" | "private" =>
+  process.env.BLOB_ACCESS === "public" ? "public" : "private";
+
+const blobUrl = (pathname: string, directUrl: string) =>
+  blobAccess() === "public"
+    ? directUrl
+    : `/api/highlights/image?id=${encodeURIComponent(pathname)}`;
+
 export function isAdmin(token: string | null): boolean {
   const expected = process.env.ADMIN_TOKEN;
   if (!expected || !token) return false;
@@ -42,7 +51,11 @@ export async function listHighlights(): Promise<Highlight[]> {
   if (useBlob()) {
     const { blobs } = await list({ prefix: BLOB_PREFIX });
     return blobs
-      .map((b) => ({ id: b.pathname, url: b.url, uploadedAt: new Date(b.uploadedAt).toISOString() }))
+      .map((b) => ({
+        id: b.pathname,
+        url: blobUrl(b.pathname, b.url),
+        uploadedAt: new Date(b.uploadedAt).toISOString(),
+      }))
       .sort((x, y) => y.uploadedAt.localeCompare(x.uploadedAt));
   }
 
@@ -85,10 +98,10 @@ export async function addHighlight(input: Buffer): Promise<Highlight> {
 
   if (useBlob()) {
     const blob = await put(BLOB_PREFIX + name, output, {
-      access: "public",
+      access: blobAccess(),
       contentType: "image/webp",
     });
-    return { id: blob.pathname, url: blob.url, uploadedAt: new Date().toISOString() };
+    return { id: blob.pathname, url: blobUrl(blob.pathname, blob.url), uploadedAt: new Date().toISOString() };
   }
 
   await fs.mkdir(LOCAL_DIR, { recursive: true });
@@ -105,4 +118,12 @@ export async function removeHighlight(id: string): Promise<void> {
   }
 
   await fs.unlink(path.join(LOCAL_DIR, path.basename(id))).catch(() => {});
+}
+
+/** Read one highlight from a private Blob store. Returns null if missing or the id is invalid. */
+export async function readHighlight(id: string): Promise<ReadableStream<Uint8Array> | null> {
+  if (!useBlob() || !ID_PATTERN.test(id)) return null;
+  const pathname = id.startsWith(BLOB_PREFIX) ? id : BLOB_PREFIX + id;
+  const result = await get(pathname, { access: blobAccess() });
+  return result && result.statusCode === 200 ? result.stream : null;
 }
