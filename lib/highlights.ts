@@ -45,7 +45,7 @@ export const useBlob = () => Boolean(blobToken());
 export const auth = () => ({ token: blobToken() });
 
 // Must match the Blob store's access type. Private stores are served via /api/highlights/image.
-const blobAccess = (): "public" | "private" =>
+export const blobAccess = (): "public" | "private" =>
   process.env.BLOB_ACCESS === "public" ? "public" : "private";
 
 const blobUrl = (pathname: string, directUrl: string) =>

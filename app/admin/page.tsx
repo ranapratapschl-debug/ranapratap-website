@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Users, FileText, Bell, LogOut, Eye, Images } from "lucide-react";
+import { Users, FileText, Bell, LogOut, Eye, Images, Megaphone } from "lucide-react";
 import HighlightsManager from "@/components/admin/HighlightsManager";
+import BulletinManager from "@/components/admin/BulletinManager";
 
 interface Enquiry {
   id: string;
@@ -123,6 +124,7 @@ export default function AdminPage() {
         <nav className="flex-1 p-4 space-y-1">
           {[
             { id: "highlights", label: "Homepage Images", Icon: Images, count: null },
+            { id: "bulletin", label: "Bulletin", Icon: Megaphone, count: null },
             { id: "enquiries", label: "Enquiries", Icon: Users, count: enquiries.length },
             { id: "notices", label: "Notices", Icon: Bell, count: null },
             { id: "content", label: "Content", Icon: FileText, count: null },
@@ -166,6 +168,7 @@ export default function AdminPage() {
       {/* Main */}
       <main className="flex-1 p-8">
         {activeTab === "highlights" && <HighlightsManager token={token} />}
+        {activeTab === "bulletin" && <BulletinManager token={token} />}
 
         {activeTab === "enquiries" && (
           <div>
