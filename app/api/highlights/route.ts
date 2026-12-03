@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   addHighlight,
+  addHighlightFromUrl,
   isAdmin,
   listHighlights,
   removeHighlight,
@@ -29,6 +30,16 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    // Add from a link: JSON body { url }
+    if (req.headers.get("content-type")?.includes("application/json")) {
+      const body = await req.json().catch(() => ({}));
+      if (typeof body?.url !== "string" || !body.url.trim()) {
+        return NextResponse.json({ error: "Please paste an image link." }, { status: 400 });
+      }
+      const item = await addHighlightFromUrl(body.url);
+      return NextResponse.json(item, { status: 201 });
+    }
+
     const form = await req.formData();
     const file = form.get("file");
     if (!(file instanceof File)) {

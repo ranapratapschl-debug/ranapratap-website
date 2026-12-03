@@ -147,6 +147,123 @@ export async function removeHighlight(id: string): Promise<void> {
   await fs.unlink(path.join(LOCAL_DIR, path.basename(id))).catch(() => {});
 }
 
+/* ─────────────────────────────────────────
+   Add an image from a link
+───────────────────────────────────────── */
+
+const MAX_LINK_BYTES = 15 * 1024 * 1024; // the server shrinks it to WebP afterwards
+
+/** Reject non-http(s) links and obvious internal addresses (this runs on our server). */
+function checkImageLink(raw: string): URL {
+  let url: URL;
+  try {
+    url = new URL(raw.trim());
+  } catch {
+    throw new UploadError("Please paste a full image link starting with https://");
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    throw new UploadError("Only http(s) image links are allowed.");
+  }
+  const host = url.hostname.toLowerCase();
+  const internal =
+    host === "localhost" ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    /^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.)/.test(host) ||
+    host.startsWith("[");
+  if (internal) throw new UploadError("That link points to a private address.");
+  return url;
+}
+
+export async function addHighlightFromUrl(raw: string): Promise<Highlight> {
+  const url = checkImageLink(raw);
+
+  let res: Response;
+  try {
+    res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15_000) });
+  } catch {
+    throw new UploadError("Could not download that link. Check it opens in a browser.");
+  }
+  if (!res.ok) throw new UploadError(`The link returned an error (${res.status}).`);
+
+  const type = res.headers.get("content-type") ?? "";
+  if (!type.startsWith("image/")) {
+    throw new UploadError(
+      "That link is a web page, not an image. Right-click the image and choose \"Copy image address\"."
+    );
+  }
+  if (Number(res.headers.get("content-length") ?? 0) > MAX_LINK_BYTES) {
+    throw new UploadError("That image is too large (max 15 MB).");
+  }
+
+  const data = Buffer.from(await res.arrayBuffer());
+  if (data.length > MAX_LINK_BYTES) throw new UploadError("That image is too large (max 15 MB).");
+  return addHighlight(data);
+}
+
+/* ─────────────────────────────────────────
+   Slider settings (auto change)
+───────────────────────────────────────── */
+
+export interface SliderSettings {
+  autoplay: boolean;
+  intervalSeconds: number;
+}
+
+export const DEFAULT_SLIDER_SETTINGS: SliderSettings = { autoplay: true, intervalSeconds: 5 };
+const MIN_INTERVAL = 2;
+const MAX_INTERVAL = 30;
+const SETTINGS_BLOB = "settings/slider.json";
+const LOCAL_SETTINGS = path.join(process.cwd(), "public", "uploads", "slider-settings.json");
+
+/** Coerce untrusted input into valid settings. */
+export function normalizeSettings(input: unknown): SliderSettings {
+  const o = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
+  const n = Number(o.intervalSeconds);
+  return {
+    autoplay: typeof o.autoplay === "boolean" ? o.autoplay : DEFAULT_SLIDER_SETTINGS.autoplay,
+    intervalSeconds: Number.isFinite(n)
+      ? Math.min(MAX_INTERVAL, Math.max(MIN_INTERVAL, Math.round(n)))
+      : DEFAULT_SLIDER_SETTINGS.intervalSeconds,
+  };
+}
+
+export async function getSliderSettings(): Promise<SliderSettings> {
+  try {
+    if (useBlob()) {
+      const result = await get(SETTINGS_BLOB, { access: blobAccess(), useCache: false, ...auth() });
+      if (!result || result.statusCode !== 200) return DEFAULT_SLIDER_SETTINGS;
+      return normalizeSettings(JSON.parse(await new Response(result.stream).text()));
+    }
+    return normalizeSettings(JSON.parse(await fs.readFile(LOCAL_SETTINGS, "utf8")));
+  } catch {
+    return DEFAULT_SLIDER_SETTINGS; // not saved yet
+  }
+}
+
+export async function saveSliderSettings(input: unknown): Promise<SliderSettings> {
+  const settings = normalizeSettings(input);
+  const json = JSON.stringify(settings);
+
+  if (useBlob()) {
+    await put(SETTINGS_BLOB, json, {
+      access: blobAccess(),
+      contentType: "application/json",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      cacheControlMaxAge: 60,
+      ...auth(),
+    });
+    return settings;
+  }
+  if (process.env.VERCEL) {
+    throw new UploadError("Image storage is not connected, so settings cannot be saved.");
+  }
+  await fs.mkdir(path.dirname(LOCAL_SETTINGS), { recursive: true });
+  await fs.writeFile(LOCAL_SETTINGS, json);
+  return settings;
+}
+
 /** Read one highlight from a private Blob store. Returns null if missing or the id is invalid. */
 export async function readHighlight(id: string): Promise<ReadableStream<Uint8Array> | null> {
   if (!useBlob() || !ID_PATTERN.test(id)) return null;

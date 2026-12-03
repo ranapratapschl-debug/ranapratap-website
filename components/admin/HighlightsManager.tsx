@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- admin thumbnails of uploaded blobs */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ImagePlus, Trash2, Loader2, AlertCircle, CheckCircle } from "lucide-react";
+import { ImagePlus, Trash2, Loader2, AlertCircle, CheckCircle, Link2, Timer } from "lucide-react";
 
 interface Highlight {
   id: string;
@@ -61,6 +61,69 @@ export default function HighlightsManager({ token }: { token: string }) {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  /* ── Auto change settings ── */
+  const [autoplay, setAutoplay] = useState(true);
+  const [intervalSeconds, setIntervalSeconds] = useState(5);
+  const [savingSettings, setSavingSettings] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/highlights/settings", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s) => {
+        if (!s) return;
+        setAutoplay(Boolean(s.autoplay));
+        setIntervalSeconds(Number(s.intervalSeconds) || 5);
+      })
+      .catch(() => {});
+  }, []);
+
+  const saveSettings = async () => {
+    setSavingSettings(true);
+    setMessage(null);
+    try {
+      const res = await fetch("/api/highlights/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "x-admin-token": token },
+        body: JSON.stringify({ autoplay, intervalSeconds }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `Save failed (${res.status}).`);
+      setAutoplay(body.autoplay);
+      setIntervalSeconds(body.intervalSeconds);
+      setMessage({ type: "ok", text: "Slider settings saved." });
+    } catch (e) {
+      setMessage({ type: "error", text: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setSavingSettings(false);
+    }
+  };
+
+  /* ── Add from link ── */
+  const [link, setLink] = useState("");
+
+  const addFromLink = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!link.trim()) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      const res = await fetch("/api/highlights", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-token": token },
+        body: JSON.stringify({ url: link.trim() }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `Adding the link failed (${res.status}).`);
+      setLink("");
+      setMessage({ type: "ok", text: "Image added to the homepage from the link." });
+      await load();
+    } catch (e) {
+      setMessage({ type: "error", text: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const upload = async (files: FileList | null) => {
     if (!files?.length) return;
@@ -148,6 +211,78 @@ export default function HighlightsManager({ token }: { token: string }) {
           onChange={(e) => upload(e.target.files)}
         />
       </label>
+
+      {/* Add from link */}
+      <form
+        onSubmit={addFromLink}
+        className="bg-white rounded-xl border border-gray-100 p-5 mb-6"
+      >
+        <label htmlFor="highlight-link" className="flex items-center gap-2 font-semibold text-[#142B4A] text-sm mb-1">
+          <Link2 className="w-4 h-4 text-[#E99A35]" /> Add image from a link
+        </label>
+        <p className="text-gray-400 text-xs mb-3">
+          Paste a direct image link (right-click an image and choose &quot;Copy image address&quot;).
+          The image is downloaded and saved, so it keeps working even if the original is removed.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input
+            id="highlight-link"
+            type="url"
+            inputMode="url"
+            placeholder="https://example.com/photo.jpg"
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+            disabled={busy}
+            className="flex-1 border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-[#E99A35]"
+          />
+          <button
+            type="submit"
+            disabled={busy || !link.trim()}
+            className="bg-[#142B4A] text-white font-semibold text-sm rounded-lg px-5 py-2.5 disabled:opacity-50"
+          >
+            {busy ? "Adding…" : "Add image"}
+          </button>
+        </div>
+      </form>
+
+      {/* Auto change settings */}
+      <div className="bg-white rounded-xl border border-gray-100 p-5 mb-6">
+        <div className="flex items-center gap-2 font-semibold text-[#142B4A] text-sm mb-3">
+          <Timer className="w-4 h-4 text-[#E99A35]" /> Auto change images
+        </div>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={autoplay}
+              onChange={(e) => setAutoplay(e.target.checked)}
+              className="w-4 h-4 accent-[#E99A35]"
+            />
+            Change images automatically
+          </label>
+          <label className="flex items-center gap-2 text-sm text-gray-700">
+            Every
+            <select
+              value={intervalSeconds}
+              onChange={(e) => setIntervalSeconds(Number(e.target.value))}
+              disabled={!autoplay}
+              className="border border-gray-200 rounded-lg px-2 py-1.5 text-sm disabled:opacity-50"
+            >
+              {[2, 3, 4, 5, 6, 8, 10, 15, 20, 30].map((s) => (
+                <option key={s} value={s}>{s} seconds</option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            onClick={saveSettings}
+            disabled={savingSettings}
+            className="sm:ml-auto bg-[#E99A35] text-white font-semibold text-sm rounded-lg px-5 py-2 disabled:opacity-50"
+          >
+            {savingSettings ? "Saving…" : "Save settings"}
+          </button>
+        </div>
+      </div>
 
       {message && (
         <div

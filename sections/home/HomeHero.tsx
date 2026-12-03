@@ -10,10 +10,16 @@ interface Highlight {
   url: string;
 }
 
-const INTERVAL_MS = 5000;
+interface SliderSettings {
+  autoplay: boolean;
+  intervalSeconds: number;
+}
+
+const DEFAULT_SETTINGS: SliderSettings = { autoplay: true, intervalSeconds: 5 };
 
 export default function HomeHero() {
   const [slides, setSlides] = useState<Highlight[] | null>(null); // null = loading
+  const [settings, setSettings] = useState<SliderSettings>(DEFAULT_SETTINGS);
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
@@ -23,6 +29,10 @@ export default function HomeHero() {
       .then((r) => (r.ok ? r.json() : []))
       .then((data: Highlight[]) => setSlides(Array.isArray(data) ? data : []))
       .catch(() => setSlides([]));
+    fetch("/api/highlights/settings", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : DEFAULT_SETTINGS))
+      .then((s: SliderSettings) => setSettings({ ...DEFAULT_SETTINGS, ...s }))
+      .catch(() => {});
   }, []);
 
   const count = slides?.length ?? 0;
@@ -30,13 +40,13 @@ export default function HomeHero() {
   const next = useCallback(() => go(current + 1), [go, current]);
   const prev = useCallback(() => go(current - 1), [go, current]);
 
-  // Autoplay (skipped when paused, single slide, or reduced motion)
+  // Auto change (off in admin, paused on hover, single slide, or reduced motion)
   useEffect(() => {
-    if (count < 2 || paused) return;
+    if (!settings.autoplay || count < 2 || paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(next, INTERVAL_MS);
+    const t = setTimeout(next, settings.intervalSeconds * 1000);
     return () => clearTimeout(t);
-  }, [count, paused, next]);
+  }, [settings, count, paused, next]);
 
   /* ── Loading ── */
   if (slides === null) {
