@@ -30,6 +30,19 @@ export const SCHOOL_INFO = {
   },
 };
 
+export const FOUNDER_MESSAGE = {
+  founder: "Late Thakur Vikram Singh",
+  chairman: "Mr. Bhanu Pratap Singh",
+  principal: "Mrs. Poonam Sishodia",
+  // Local copy of http://www.ranapratapschools.com/Content/img/team/Since%201950.jpg
+  image: "/founder.jpg",
+  paragraphs: [
+    "Rana Pratap Higher Secondary School, one of the most prestigious schools of the city, was founded by Late Thakur Vikram Singh in 1982. Its credibility and popularity are largely due to the personal efforts of our Chairman, Mr. Bhanu Pratap Singh. The past 40 years have been a period of constant dedication.",
+    "In this glorious journey of Rana Pratap Higher Secondary School, the vision and growth of the school have been overseen by Mrs. Poonam Sishodia as our Principal.",
+    "Recent years have witnessed the enormous effort of the new, dedicated family of our school, which strives for excellence, seeks new vistas, finds novel goals and never yields to the hurdles or challenges that come its way. We believe in imparting meaningful and quality education to our students.",
+  ],
+};
+
 export const NOTICES = [
   {
     id: "1",
