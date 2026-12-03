@@ -48,7 +48,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: err.message }, { status: 400 });
     }
     console.error("highlights POST failed:", err);
-    return NextResponse.json({ error: "Upload failed. Please try again." }, { status: 500 });
+    // Admin-only endpoint: include the cause so problems can be diagnosed from the panel.
+    const detail = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: `Upload failed: ${detail}` }, { status: 500 });
   }
 }
 

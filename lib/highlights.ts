@@ -104,6 +104,14 @@ export async function addHighlight(input: Buffer): Promise<Highlight> {
     return { id: blob.pathname, url: blobUrl(blob.pathname, blob.url), uploadedAt: new Date().toISOString() };
   }
 
+  if (process.env.VERCEL) {
+    // Vercel's filesystem is read-only, so the local fallback can't work there.
+    throw new UploadError(
+      "Image storage is not connected: BLOB_READ_WRITE_TOKEN is missing in this deployment. " +
+        "Connect the Blob store to this project in Vercel, then redeploy."
+    );
+  }
+
   await fs.mkdir(LOCAL_DIR, { recursive: true });
   await fs.writeFile(path.join(LOCAL_DIR, name), output);
   return { id: name, url: LOCAL_URL + name, uploadedAt: new Date().toISOString() };
