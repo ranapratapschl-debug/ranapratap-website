@@ -41,8 +41,8 @@ function blobToken(): string | undefined {
   return undefined;
 }
 
-const useBlob = () => Boolean(blobToken());
-const auth = () => ({ token: blobToken() });
+export const useBlob = () => Boolean(blobToken());
+export const auth = () => ({ token: blobToken() });
 
 // Must match the Blob store's access type. Private stores are served via /api/highlights/image.
 const blobAccess = (): "public" | "private" =>
