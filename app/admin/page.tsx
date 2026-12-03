@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Users, FileText, Bell, Settings, LogOut, Eye } from "lucide-react";
+import { Users, FileText, Bell, LogOut, Eye, Images } from "lucide-react";
+import HighlightsManager from "@/components/admin/HighlightsManager";
 
 interface Enquiry {
   id: string;
@@ -28,7 +29,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<Enquiry | null>(null);
-  const [activeTab, setActiveTab] = useState("enquiries");
+  const [activeTab, setActiveTab] = useState("highlights");
 
   const login = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -121,6 +122,7 @@ export default function AdminPage() {
         </div>
         <nav className="flex-1 p-4 space-y-1">
           {[
+            { id: "highlights", label: "Homepage Images", Icon: Images, count: null },
             { id: "enquiries", label: "Enquiries", Icon: Users, count: enquiries.length },
             { id: "notices", label: "Notices", Icon: Bell, count: null },
             { id: "content", label: "Content", Icon: FileText, count: null },
@@ -163,6 +165,8 @@ export default function AdminPage() {
 
       {/* Main */}
       <main className="flex-1 p-8">
+        {activeTab === "highlights" && <HighlightsManager token={token} />}
+
         {activeTab === "enquiries" && (
           <div>
             <div className="mb-6">

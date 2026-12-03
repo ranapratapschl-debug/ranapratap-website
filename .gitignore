@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Enquiry data
 /data/
+
+# Local highlight uploads (production uses Vercel Blob)
+/public/uploads/
