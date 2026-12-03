@@ -1,4 +1,5 @@
 import HomeHero from "@/sections/home/HomeHero";
+import HomeAbout from "@/sections/home/HomeAbout";
 import HomeWelcome from "@/sections/home/HomeWelcome";
 import HomePhilosophy from "@/sections/home/HomePhilosophy";
 import HomeStats from "@/sections/home/HomeStats";
@@ -19,6 +20,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <HomeAbout />
       <HomeStats />
       <HomeWelcome />
       <HomePhilosophy />
