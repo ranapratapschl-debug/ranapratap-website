@@ -40,8 +40,13 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Local photo copies (run scripts/generate-gallery.js to regenerate)
-/public/photos/
+# public/photos holds web-sized gallery copies and IS committed, so Vercel can serve them.
+# Regenerate with: node scripts/generate-gallery.js
+/public/photos/**/*.tmp
+
+# Local diagnostic output
+/*.txt
+/*.log
 
 # Enquiry data
 /data/

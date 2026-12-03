@@ -1,12 +1,17 @@
 /**
  * Gallery manifest generator
  * Run: node scripts/generate-gallery.js
- * Copies photos from C:\Ranapratap\photos into public/photos
- * and writes public/gallery-manifest.json
+ * Makes web-sized copies of the photos in C:\Ranapratap\photos into public/photos
+ * (max 1600px, JPEG quality 80, EXIF rotation applied) and writes public/gallery-manifest.json.
+ * The originals are never modified. public/photos is committed so Vercel can serve it.
  */
 
 const fs = require("fs");
 const path = require("path");
+const sharp = require("sharp");
+
+const MAX_SIZE = 1600; // longest side, in pixels
+const QUALITY = 80;
 
 const SOURCE = path.resolve(__dirname, "../../photos");
 const DEST = path.resolve(__dirname, "../public/photos");
@@ -60,11 +65,21 @@ function ensureDir(dir) {
   }
 }
 
-function copyFile(src, dest) {
+/** Write a resized JPEG copy. Skips files already processed (smaller and newer than the source). */
+async function writeWebCopy(src, dest) {
   ensureDir(path.dirname(dest));
-  if (!fs.existsSync(dest)) {
-    fs.copyFileSync(src, dest);
+  if (fs.existsSync(dest)) {
+    const s = fs.statSync(src);
+    const d = fs.statSync(dest);
+    if (d.size < s.size && d.mtimeMs >= s.mtimeMs) return "skipped";
   }
+  await sharp(src)
+    .rotate() // apply EXIF orientation from phone/camera photos
+    .resize({ width: MAX_SIZE, height: MAX_SIZE, fit: "inside", withoutEnlargement: true })
+    .jpeg({ quality: QUALITY, mozjpeg: true })
+    .toFile(dest + ".tmp");
+  fs.renameSync(dest + ".tmp", dest);
+  return "written";
 }
 
 function walk(dir) {
@@ -81,10 +96,13 @@ function walk(dir) {
   return results;
 }
 
+async function main() {
 ensureDir(DEST);
 
 const allPhotos = walk(SOURCE);
 const manifest = [];
+let written = 0;
+let failed = 0;
 
 for (const photo of allPhotos) {
   const relative = path.relative(SOURCE, photo);
@@ -97,7 +115,13 @@ for (const photo of allPhotos) {
   const destPath = path.join(DEST, category, destName);
   const webPath = `/photos/${category}/${destName}`;
 
-  copyFile(photo, destPath);
+  try {
+    if ((await writeWebCopy(photo, destPath)) === "written") written++;
+  } catch (err) {
+    failed++;
+    console.error(`Could not process ${relative}: ${err.message}`);
+    continue; // leave broken images out of the manifest
+  }
 
   manifest.push({
     id: slug,
@@ -109,4 +133,12 @@ for (const photo of allPhotos) {
 }
 
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2));
-console.log(`Done. ${manifest.length} photos copied. Manifest written.`);
+console.log(
+  `Done. ${manifest.length} photos in manifest, ${written} resized, ${failed} failed.`
+);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
