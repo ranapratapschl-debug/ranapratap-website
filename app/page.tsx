@@ -1,7 +1,6 @@
 import HomeHero from "@/sections/home/HomeHero";
 import HomeAbout from "@/sections/home/HomeAbout";
 import HomeWelcome from "@/sections/home/HomeWelcome";
-import HomePhilosophy from "@/sections/home/HomePhilosophy";
 import HomeStats from "@/sections/home/HomeStats";
 import HomeRamayana from "@/sections/home/HomeRamayana";
 import HomeFacilities from "@/sections/home/HomeFacilities";
@@ -21,7 +20,6 @@ export default function HomePage() {
       <HomeAbout />
       <HomeStats />
       <HomeWelcome />
-      <HomePhilosophy />
       <HomeRamayana />
       <HomeFacilities />
       <HomeNotices />
