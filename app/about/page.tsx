@@ -42,9 +42,10 @@ export default function AboutPage() {
               </h2>
               <div className="section-divider mb-6" />
               <p className="text-[#252B32]/70 leading-relaxed mb-4">
-                Rana Pratap Higher Secondary School was founded with a singular vision: to create
-                an educational institution that combines academic rigour with Indian cultural
-                values, student wellness and character development.
+                Rana Pratap Higher Secondary School was founded in 1982 by Late Thakur Vikram
+                Singh with a singular vision: to create an educational institution that combines
+                academic rigour with Indian cultural values, student wellness and character
+                development.
               </p>
               <p className="text-[#252B32]/70 leading-relaxed mb-4">
                 Named after the legendary Maharana Pratap — a symbol of courage, determination
@@ -52,9 +53,9 @@ export default function AboutPage() {
                 every student who passes through its doors.
               </p>
               <p className="text-[#252B32]/70 leading-relaxed">
-                An English Medium school affiliated with the Uttar Pradesh Madhyamik Shiksha
-                Parishad (UPMSP), we offer a comprehensive education from Class 1 to Class 12
-                across Arts, Science and Commerce streams, right here in Ghaziabad.
+                A co-educational, English-medium private day school following the U.P. State
+                Board, we offer classes from Nursery to Class 10 in Block D, Sector 8, Lohia
+                Nagar, Ghaziabad. Our academic session runs from April to March.
               </p>
             </div>
             <div className="rounded-2xl overflow-hidden bg-gradient-to-br from-[#142B4A] to-[#315C46] h-80 flex items-center justify-center relative">

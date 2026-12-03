@@ -11,12 +11,14 @@ export const metadata: Metadata = {
     template: "%s | Rana Pratap Hr Sec School",
   },
   description:
-    "Rana Pratap Higher Secondary School, Ghaziabad — English Medium school building bright minds, strong values and better futures through academic excellence, Indian cultural heritage, meditation and holistic education.",
+    "Rana Pratap Higher Secondary School, Lohia Nagar, Ghaziabad. A co-educational, English-medium U.P. State Board day school for Nursery to Class 10, established in 1982.",
   keywords: [
     "Rana Pratap Hr Sec School",
     "Rana Pratap Higher Secondary School Ghaziabad",
+    "school in Lohia Nagar Ghaziabad",
     "English medium school Ghaziabad",
     "UP Board school Ghaziabad",
+    "Nursery to Class 10 school Ghaziabad",
     "school admission Ghaziabad",
   ],
   openGraph: {

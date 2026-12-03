@@ -9,9 +9,14 @@ export const SCHOOL_INFO = {
   shortName: "RPHSS",
   city: "Ghaziabad",
   tagline: "Building Bright Minds, Strong Values & Better Futures.",
-  established: "2005",
-  affiliation: "Uttar Pradesh Madhyamik Shiksha Parishad (UPMSP)",
-  address: "[School Address], Ghaziabad, Uttar Pradesh — [PIN Code]",
+  established: "1982",
+  founder: "Late Thakur Vikram Singh",
+  schoolType: "Co-educational, English-medium private day school",
+  classes: "Nursery to Class 10",
+  classesShort: "Nursery – 10",
+  academicSession: "April to March",
+  affiliation: "U.P. State Board",
+  address: "Block D, Sector 8, Lohia Nagar, Ghaziabad, Uttar Pradesh – 201001",
   phone: "+91 [Contact Number]",
   whatsapp: "+91 [WhatsApp Number]",
   email: "info@ranapratapschool.edu.in",
@@ -43,7 +48,7 @@ export const NOTICES = [
     category: "admission",
     date: "2026-11-20",
     description:
-      "Applications are invited for admission to Classes 1 to 12 for the academic session 2026–27. Last date to apply: [Date].",
+      "Applications are invited for admission to Nursery to Class 10 for the academic session 2026–27 (April to March). Last date to apply: [Date].",
     pinned: true,
     hasAttachment: false,
     attachmentUrl: null,
@@ -76,7 +81,7 @@ export const NOTICES = [
     category: "academic",
     date: "2026-11-10",
     description:
-      "Parent–Teacher Meeting for Classes 9 to 12 will be held on [Date] from 10:00 AM to 1:00 PM. Parents are requested to attend.",
+      "Parent–Teacher Meeting for Classes 9 and 10 will be held on [Date] from 10:00 AM to 1:00 PM. Parents are requested to attend.",
     pinned: false,
     hasAttachment: false,
     attachmentUrl: null,
@@ -127,6 +132,14 @@ export const NOTICE_CATEGORIES = [
 
 export const FEE_STRUCTURE = [
   {
+    class: "Nursery – UKG",
+    admissionFee: "[₹ Amount]",
+    tuitionFee: "[₹ Per Month]",
+    annualCharges: "[₹ Amount]",
+    examFee: "[₹ Amount]",
+    total: "[₹ Amount]",
+  },
+  {
     class: "Class 1 – 2",
     admissionFee: "[₹ Amount]",
     tuitionFee: "[₹ Per Month]",
@@ -152,30 +165,6 @@ export const FEE_STRUCTURE = [
   },
   {
     class: "Class 9 – 10",
-    admissionFee: "[₹ Amount]",
-    tuitionFee: "[₹ Per Month]",
-    annualCharges: "[₹ Amount]",
-    examFee: "[₹ Amount]",
-    total: "[₹ Amount]",
-  },
-  {
-    class: "Class 11 – 12 (Arts)",
-    admissionFee: "[₹ Amount]",
-    tuitionFee: "[₹ Per Month]",
-    annualCharges: "[₹ Amount]",
-    examFee: "[₹ Amount]",
-    total: "[₹ Amount]",
-  },
-  {
-    class: "Class 11 – 12 (Science)",
-    admissionFee: "[₹ Amount]",
-    tuitionFee: "[₹ Per Month]",
-    annualCharges: "[₹ Amount]",
-    examFee: "[₹ Amount]",
-    total: "[₹ Amount]",
-  },
-  {
-    class: "Class 11 – 12 (Commerce)",
     admissionFee: "[₹ Amount]",
     tuitionFee: "[₹ Per Month]",
     annualCharges: "[₹ Amount]",
@@ -310,7 +299,7 @@ export const TESTIMONIALS = [
   {
     id: "3",
     name: "[Parent Name]",
-    role: "Parent of Class 12 Student",
+    role: "Parent of Class 5 Student",
     text:
       "Excellent teachers, a disciplined environment and genuine care for students' emotional well-being. Our child has grown tremendously in confidence and academic performance.",
     image: null,
@@ -319,16 +308,10 @@ export const TESTIMONIALS = [
 
 export const SCHOOL_TIMELINE = [
   {
-    year: "2005",
+    year: "1982",
     title: "School Founded",
     description:
-      "Rana Pratap Higher Secondary School was established with a vision to provide quality education rooted in Indian values.",
-  },
-  {
-    year: "2008",
-    title: "UP Board Affiliation",
-    description:
-      "Received full affiliation from the Uttar Pradesh Madhyamik Shiksha Parishad (UPMSP), enabling Classes 9 to 12.",
+      "Rana Pratap Higher Secondary School was founded in Lohia Nagar, Ghaziabad by Late Thakur Vikram Singh, with a vision to provide quality education rooted in Indian values.",
   },
   {
     year: "2012",
@@ -340,7 +323,7 @@ export const SCHOOL_TIMELINE = [
     year: "2015",
     title: "Smart Classroom Initiative",
     description:
-      "Introduced smart classrooms with interactive boards and digital learning tools across all senior classes.",
+      "Introduced smart classrooms with interactive boards and digital learning tools across all classes.",
   },
   {
     year: "2018",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const PILLARS = [
-  { emoji: "📖", title: "Academic Excellence",     desc: "Rigorous MPBSE-aligned curriculum with experienced, caring teachers." },
+  { emoji: "📖", title: "Academic Excellence",     desc: "U.P. State Board curriculum with experienced, caring teachers." },
   { emoji: "🧘", title: "Daily Meditation",         desc: "Structured mindfulness sessions that build focus and inner calm." },
   { emoji: "🏹", title: "Indian Heritage",          desc: "Ramayana-based character education woven into daily school life." },
   { emoji: "💙", title: "Student Wellness",         desc: "Mental health treated as a core educational responsibility." },
@@ -42,10 +42,10 @@ export default function HomeWelcome() {
               {/* Mini stats */}
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { v: "2005", l: "Est." },
-                  { v: "UP Board", l: "Affiliation" },
-                  { v: "Classes 1–12", l: "Full School" },
-                  { v: "Ghaziabad", l: "Location" },
+                  { v: "1982", l: "Est." },
+                  { v: "U.P. Board", l: "Affiliation" },
+                  { v: "Nursery – 10", l: "Classes" },
+                  { v: "Lohia Nagar", l: "Ghaziabad" },
                 ].map((s) => (
                   <div
                     key={s.l}
@@ -83,9 +83,10 @@ export default function HomeWelcome() {
               capable individuals.
             </p>
             <p className="text-gray-500 leading-relaxed mb-8" style={{ fontSize: "15px" }}>
-              An English Medium school in Ghaziabad, affiliated with the UP Board, we have
-              been a trusted institution for families seeking quality education deeply
-              rooted in Indian values — from Class 1 to Class 12.
+              A co-educational, English-medium school in Lohia Nagar, Ghaziabad, following
+              the U.P. State Board, we have been a trusted institution since 1982 for
+              families seeking quality education deeply rooted in Indian values, from
+              Nursery to Class 10.
             </p>
 
             {/* Pillars */}

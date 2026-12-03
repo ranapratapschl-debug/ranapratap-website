@@ -20,9 +20,10 @@ export default function HomeAbout() {
               Rana Pratap Hr Sec School
             </h2>
             <p className="text-gray-700 leading-loose mb-5" style={{ fontSize: "15px", textAlign: "justify" }}>
-              Rana Pratap Hr Sec School is an English Medium school in Ghaziabad, affiliated
-              with the UP Board and teaching Classes 1 to 12. We believe education should
-              shape the whole person: the mind, the character and the spirit.
+              Founded in 1982 by Late Thakur Vikram Singh, Rana Pratap Higher Secondary
+              School is a co-educational, English-medium day school in Lohia Nagar,
+              Ghaziabad. Following the U.P. State Board, we teach Nursery to Class 10, and
+              we believe education should shape the mind, the character and the spirit.
             </p>
             <p className="text-gray-700 leading-loose mb-8" style={{ fontSize: "15px", textAlign: "justify" }}>
               Our teachers combine strong academics with meditation, Indian cultural

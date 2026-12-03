@@ -1,8 +1,8 @@
 const STATS = [
   { value: "2000+",       label: "Students Enrolled",   icon: "🎓" },
   { value: "80+",         label: "Qualified Teachers",   icon: "👩‍🏫" },
-  { value: "Classes 1–12", label: "Full School",         icon: "📚" },
-  { value: "Since 2005",  label: "Years of Excellence",  icon: "🏆" },
+  { value: "Nursery – 10", label: "Classes Offered",    icon: "📚" },
+  { value: "Since 1982",  label: "Years of Excellence",  icon: "🏆" },
 ];
 
 export default function HomeStats() {

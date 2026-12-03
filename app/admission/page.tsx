@@ -6,14 +6,14 @@ import { CheckCircle, Users, BookOpen, Heart } from "lucide-react";
 export const metadata: Metadata = {
   title: "Online Admission Enquiry",
   description:
-    "Submit your child's admission enquiry for Rana Pratap Higher Secondary School. Apply for Classes 1 to 12.",
+    "Submit your child's admission enquiry for Rana Pratap Higher Secondary School. Apply for Nursery to Class 10.",
 };
 
 const WHY_CHOOSE = [
   {
     Icon: BookOpen,
-    title: "MPBSE Curriculum",
-    desc: "Comprehensive education from Class 1 to 12 across Arts, Science and Commerce.",
+    title: "U.P. State Board",
+    desc: "English-medium education from Nursery to Class 10, session April to March.",
   },
   {
     Icon: Heart,

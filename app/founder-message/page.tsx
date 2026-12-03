@@ -26,9 +26,9 @@ export default function FounderMessagePage() {
                   <GraduationCap className="w-14 h-14 text-white/60" />
                 </div>
                 <h2 className="font-serif text-xl font-bold text-[#142B4A]">
-                  [Founder's Name]
+                  Late Thakur Vikram Singh
                 </h2>
-                <p className="text-[#E99A35] text-sm font-medium mt-1">Founder</p>
+                <p className="text-[#E99A35] text-sm font-medium mt-1">Founder · Est. 1982</p>
                 <p className="text-[#252B32]/60 text-sm mt-1">
                   Rana Pratap Higher Secondary School
                 </p>
@@ -93,10 +93,10 @@ export default function FounderMessagePage() {
 
               <div className="mt-8 pt-6 border-t border-[#142B4A]/8">
                 <div className="font-serif text-lg font-bold text-[#142B4A]">
-                  [Founder's Name]
+                  Late Thakur Vikram Singh
                 </div>
                 <div className="text-[#E99A35] text-sm font-medium mt-1">
-                  Founder, Rana Pratap Higher Secondary School
+                  Founder (1982), Rana Pratap Higher Secondary School
                 </div>
               </div>
 

@@ -107,7 +107,7 @@ export default function MeditationPage() {
           </p>
           <p className="text-[#252B32]/70 leading-relaxed mb-5">
             Our Meditation Centre and Student Wellness Programme is woven into the daily rhythm
-            of school life, available to every student from Class 1 to Class 12.
+            of school life, available to every student from Nursery to Class 10.
           </p>
           <div className="bg-[#E99A35]/10 border border-[#E99A35]/30 rounded-xl p-5 text-sm text-[#252B32]/65 text-left">
             <strong className="text-[#252B32]/80">Important note:</strong> Our wellness programme

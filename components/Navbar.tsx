@@ -68,7 +68,7 @@ export default function Navbar() {
         <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 24px", height: "36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           {/* Left */}
           <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-            <span>📍 Ghaziabad, Uttar Pradesh</span>
+            <span>📍 Lohia Nagar, Ghaziabad</span>
             <span style={{ opacity: 0.3 }}>|</span>
             <span>🕐 Mon–Sat: 8:00 AM – 2:30 PM</span>
           </div>
