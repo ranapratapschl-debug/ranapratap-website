@@ -28,7 +28,21 @@ const ID_PATTERN = /^(highlights\/)?[a-z0-9-]+\.webp$/;
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // Vercel functions accept ~4.5 MB bodies
 export const MAX_HIGHLIGHTS = 12;
 
-const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+/**
+ * Blob read-write token. Vercel names it BLOB_READ_WRITE_TOKEN by default, but when a store
+ * is connected with a custom prefix it becomes e.g. BLOB_2_READ_WRITE_TOKEN, so fall back to
+ * any *_READ_WRITE_TOKEN variable holding a Vercel Blob token.
+ */
+function blobToken(): string | undefined {
+  if (process.env.BLOB_READ_WRITE_TOKEN) return process.env.BLOB_READ_WRITE_TOKEN;
+  for (const [key, value] of Object.entries(process.env)) {
+    if (key.endsWith("_READ_WRITE_TOKEN") && value?.startsWith("vercel_blob_rw_")) return value;
+  }
+  return undefined;
+}
+
+const useBlob = () => Boolean(blobToken());
+const auth = () => ({ token: blobToken() });
 
 // Must match the Blob store's access type. Private stores are served via /api/highlights/image.
 const blobAccess = (): "public" | "private" =>
@@ -49,7 +63,7 @@ export function isAdmin(token: string | null): boolean {
 
 export async function listHighlights(): Promise<Highlight[]> {
   if (useBlob()) {
-    const { blobs } = await list({ prefix: BLOB_PREFIX });
+    const { blobs } = await list({ prefix: BLOB_PREFIX, ...auth() });
     return blobs
       .map((b) => ({
         id: b.pathname,
@@ -100,15 +114,20 @@ export async function addHighlight(input: Buffer): Promise<Highlight> {
     const blob = await put(BLOB_PREFIX + name, output, {
       access: blobAccess(),
       contentType: "image/webp",
+      ...auth(),
     });
     return { id: blob.pathname, url: blobUrl(blob.pathname, blob.url), uploadedAt: new Date().toISOString() };
   }
 
   if (process.env.VERCEL) {
     // Vercel's filesystem is read-only, so the local fallback can't work there.
+    // Names only (never values), so the admin can see what this deployment actually received.
+    const blobVars = Object.keys(process.env).filter((k) => k.includes("BLOB"));
     throw new UploadError(
-      "Image storage is not connected: BLOB_READ_WRITE_TOKEN is missing in this deployment. " +
-        "Connect the Blob store to this project in Vercel, then redeploy."
+      "Image storage is not connected: BLOB_READ_WRITE_TOKEN is missing in this deployment " +
+        `(environment: ${process.env.VERCEL_ENV ?? "unknown"}, ` +
+        `Blob variables found: ${blobVars.length ? blobVars.join(", ") : "none"}). ` +
+        "In Vercel, add the variable for this environment, then redeploy."
     );
   }
 
@@ -121,7 +140,7 @@ export async function removeHighlight(id: string): Promise<void> {
   if (!ID_PATTERN.test(id)) throw new UploadError("Invalid image id.");
 
   if (useBlob()) {
-    await del(id.startsWith(BLOB_PREFIX) ? id : BLOB_PREFIX + id);
+    await del(id.startsWith(BLOB_PREFIX) ? id : BLOB_PREFIX + id, auth());
     return;
   }
 
@@ -132,6 +151,6 @@ export async function removeHighlight(id: string): Promise<void> {
 export async function readHighlight(id: string): Promise<ReadableStream<Uint8Array> | null> {
   if (!useBlob() || !ID_PATTERN.test(id)) return null;
   const pathname = id.startsWith(BLOB_PREFIX) ? id : BLOB_PREFIX + id;
-  const result = await get(pathname, { access: blobAccess() });
+  const result = await get(pathname, { access: blobAccess(), ...auth() });
   return result && result.statusCode === 200 ? result.stream : null;
 }
