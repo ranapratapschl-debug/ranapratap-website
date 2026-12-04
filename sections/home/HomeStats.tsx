@@ -1,40 +1,25 @@
 const STATS = [
-  { value: "2000+",       label: "Students Enrolled",   icon: "🎓" },
-  { value: "80+",         label: "Qualified Teachers",   icon: "👩‍🏫" },
-  { value: "Nursery – 10", label: "Classes Offered",    icon: "📚" },
-  { value: "Since 1982",  label: "Years of Excellence",  icon: "🏆" },
+  { value: "2000+",        label: "Students Enrolled",   icon: "🎓" },
+  { value: "80+",          label: "Qualified Teachers",  icon: "👩‍🏫" },
+  { value: "Nursery – 10", label: "Classes Offered",     icon: "📚" },
+  { value: "Since 1982",   label: "Years of Excellence", icon: "🏆" },
 ];
 
 export default function HomeStats() {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #142B4A 0%, #1e3a5f 50%, #315C46 100%)", padding: "56px 0" }}
-    >
-      {/* Background glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: "radial-gradient(ellipse 60% 80% at 50% 50%, rgba(233,154,53,0.08) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="container-custom relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
+    <section style={{ background: "linear-gradient(90deg, #E99A35 0%, #d9862a 100%)", padding: "14px 0" }}>
+      <div className="container-custom">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-y-3">
           {STATS.map((s, i) => (
             <div
               key={s.label}
-              className={`text-center px-6 py-4 ${i < 3 ? "md:border-r md:border-white/10" : ""}`}
-              style={{ animation: `fadeUp 0.5s ease ${i * 0.1}s both` }}
+              className={`flex items-center justify-center gap-2.5 px-3 ${i < 3 ? "md:border-r md:border-white/25" : ""}`}
             >
-              <div className="text-2xl mb-2">{s.icon}</div>
-              <div
-                className="font-serif font-bold text-[#E99A35] mb-1"
-                style={{ fontSize: "clamp(20px, 2.5vw, 28px)" }}
-              >
-                {s.value}
+              <span aria-hidden="true" style={{ fontSize: "18px", lineHeight: 1 }}>{s.icon}</span>
+              <div className="leading-tight">
+                <div className="font-bold text-white" style={{ fontSize: "clamp(15px, 1.8vw, 19px)" }}>{s.value}</div>
+                <div className="text-white/85 font-medium" style={{ fontSize: "11.5px" }}>{s.label}</div>
               </div>
-              <div className="text-white/55 font-medium" style={{ fontSize: "12px" }}>{s.label}</div>
             </div>
           ))}
         </div>
