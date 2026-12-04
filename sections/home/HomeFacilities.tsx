@@ -32,7 +32,7 @@ export default function HomeFacilities() {
       <div className="container-custom">
         <SectionHeading
           eyebrow="Our Campus"
-          title="Everything Your Child Needs to Learn and Grow"
+          title="Facilities That Support Every Child"
           subtitle="Our school campus is designed to support every dimension of student growth — academic, physical, creative and spiritual."
         />
 

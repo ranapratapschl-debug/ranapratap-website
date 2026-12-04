@@ -62,7 +62,7 @@ export default function FacilitiesPage() {
         <div className="container-custom">
           <SectionHeading
             eyebrow="Our Campus"
-            title="Everything Your Child Needs to Learn and Grow"
+            title="Facilities That Support Every Child"
             subtitle="From smart classrooms to a dedicated meditation centre — every facility reflects our commitment to holistic education."
           />
 
