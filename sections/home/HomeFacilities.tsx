@@ -31,8 +31,8 @@ export default function HomeFacilities() {
     <section className="section-padding bg-[#FAF7F0]">
       <div className="container-custom">
         <SectionHeading
-          eyebrow="Infrastructure"
-          title="World-Class Facilities for Every Learner"
+          eyebrow="Our Campus"
+          title="Everything Your Child Needs to Learn and Grow"
           subtitle="Our school campus is designed to support every dimension of student growth — academic, physical, creative and spiritual."
         />
 

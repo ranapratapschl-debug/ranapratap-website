@@ -20,7 +20,7 @@ import { FACILITIES } from "@/lib/data";
 export const metadata: Metadata = {
   title: "School Facilities",
   description:
-    "World-class facilities at Rana Pratap Higher Secondary School including smart classrooms, library, labs, sports, meditation centre and more.",
+    "Facilities at Rana Pratap Higher Secondary School including smart classrooms, library, labs, sports, meditation centre and more.",
 };
 
 // Map icon string names to actual components
@@ -61,8 +61,8 @@ export default function FacilitiesPage() {
       <section className="section-padding bg-[#FAF7F0]">
         <div className="container-custom">
           <SectionHeading
-            eyebrow="Infrastructure"
-            title="World-Class Facilities"
+            eyebrow="Our Campus"
+            title="Everything Your Child Needs to Learn and Grow"
             subtitle="From smart classrooms to a dedicated meditation centre — every facility reflects our commitment to holistic education."
           />
 
