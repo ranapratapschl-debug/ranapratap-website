@@ -22,19 +22,8 @@ export default function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2
-        className={`font-serif text-3xl md:text-4xl font-bold leading-tight ${
-          light ? "text-white" : "text-[#142B4A]"
-        }`}
-      >
-        {title}
-      </h2>
-      <div
-        className={`mt-4 h-0.5 w-16 rounded-full ${align === "center" ? "mx-auto" : ""}`}
-        style={{
-          background: "linear-gradient(90deg, #E99A35, #142B4A)",
-        }}
-      />
+      <h2 className={`section-title ${light ? "light" : ""}`}>{title}</h2>
+      <span className={`heading-line ${align === "center" ? "center" : ""}`} />
       {subtitle && (
         <p
           className={`mt-5 text-base md:text-lg leading-relaxed max-w-2xl ${
