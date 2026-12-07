@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const PILLARS = [
-  { emoji: "📖", title: "Academic Excellence",     desc: "U.P. State Board curriculum with experienced, caring teachers." },
+  { emoji: "📖", title: "Academic Excellence",     desc: "CBSE-pattern curriculum with experienced, caring teachers." },
   { emoji: "🧘", title: "Daily Meditation",         desc: "Structured mindfulness sessions that build focus and inner calm." },
   { emoji: "🏹", title: "Indian Heritage",          desc: "Ramayana-based character education woven into daily school life." },
   { emoji: "💙", title: "Student Wellness",         desc: "Mental health treated as a core educational responsibility." },
@@ -43,7 +43,7 @@ export default function HomeWelcome() {
               <div className="grid grid-cols-2 gap-3">
                 {[
                   { v: "1982", l: "Est." },
-                  { v: "U.P. Board", l: "Affiliation" },
+                  { v: "CBSE", l: "Pattern" },
                   { v: "Nursery – 10", l: "Classes" },
                   { v: "Lohia Nagar", l: "Ghaziabad" },
                 ].map((s) => (
@@ -83,8 +83,7 @@ export default function HomeWelcome() {
               capable individuals.
             </p>
             <p className="text-gray-500 leading-relaxed mb-8" style={{ fontSize: "15px" }}>
-              A co-educational, English-medium school in Lohia Nagar, Ghaziabad, following
-              the U.P. State Board, we have been a trusted institution since 1982 for
+              A co-educational, English-medium school in Lohia Nagar, Ghaziabad, following the CBSE pattern, we have been a trusted institution since 1982 for
               families seeking quality education deeply rooted in Indian values, from
               Nursery to Class 10.
             </p>

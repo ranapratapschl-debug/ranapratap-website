@@ -22,7 +22,7 @@ export default function HomeAbout() {
             <p className="text-gray-700 leading-loose mb-5" style={{ fontSize: "15px", textAlign: "justify" }}>
               Founded in 1982 by Late Thakur Vikram Singh, Rana Pratap Higher Secondary
               School is a co-educational, English-medium day school in Lohia Nagar,
-              Ghaziabad. Following the U.P. State Board, we teach Nursery to Class 10, and
+              Ghaziabad. Following the CBSE pattern, we teach Nursery to Class 10, and
               we believe education should shape the mind, the character and the spirit.
             </p>
             <p className="text-gray-700 leading-loose mb-8" style={{ fontSize: "15px", textAlign: "justify" }}>

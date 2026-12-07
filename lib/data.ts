@@ -15,7 +15,7 @@ export const SCHOOL_INFO = {
   classes: "Nursery to Class 10",
   classesShort: "Nursery – 10",
   academicSession: "April to March",
-  affiliation: "U.P. State Board",
+  affiliation: "CBSE Pattern",
   address: "Block D, Sector 8, Lohia Nagar, Ghaziabad, Uttar Pradesh – 201001",
   phone: "+91 [Contact Number]",
   whatsapp: "+91 [WhatsApp Number]",

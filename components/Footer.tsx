@@ -215,7 +215,7 @@ export default function Footer() {
             </p>
           </div>
           <p className="text-white/25 text-xs">
-            Affiliated: {SCHOOL_INFO.affiliation}
+            Curriculum: {SCHOOL_INFO.affiliation}
           </p>
         </div>
       </div>

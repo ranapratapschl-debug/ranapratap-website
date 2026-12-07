@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const WHY_CHOOSE = [
   {
     Icon: BookOpen,
-    title: "U.P. State Board",
+    title: "CBSE Pattern",
     desc: "English-medium education from Nursery to Class 10, session April to March.",
   },
   {

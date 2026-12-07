@@ -53,8 +53,7 @@ export default function AboutPage() {
                 every student who passes through its doors.
               </p>
               <p className="text-[#252B32]/70 leading-relaxed">
-                A co-educational, English-medium private day school following the U.P. State
-                Board, we offer classes from Nursery to Class 10 in Block D, Sector 8, Lohia
+                A co-educational, English-medium private day school following the CBSE pattern, we offer classes from Nursery to Class 10 in Block D, Sector 8, Lohia
                 Nagar, Ghaziabad. Our academic session runs from April to March.
               </p>
             </div>

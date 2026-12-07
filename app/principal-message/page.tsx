@@ -22,14 +22,14 @@ const DETAILS = [
   { label: "School", value: "Rana Pratap Higher Secondary School" },
   { label: "Established", value: SCHOOL_INFO.established },
   { label: "Classes", value: SCHOOL_INFO.classes },
-  { label: "Board", value: SCHOOL_INFO.affiliation },
+  { label: "Curriculum", value: SCHOOL_INFO.affiliation },
   { label: "Session", value: SCHOOL_INFO.academicSession },
 ];
 
 const MESSAGE = [
   "Dear Parents, Students and Well-Wishers,",
   "It is with great pride and joy that I welcome you to Rana Pratap Higher Secondary School. Since 1982, our school has stood for quality education, strong values and genuine care for every child who walks through our gates.",
-  "We believe that every child is unique and has the potential to shine. Our aim is to provide an environment where students learn with curiosity, think independently, and grow into confident, responsible and compassionate individuals. Alongside a strong U.P. Board curriculum, we place equal emphasis on discipline, good manners, sports, cultural activities and the timeless values of our Indian heritage.",
+  "We believe that every child is unique and has the potential to shine. Our aim is to provide an environment where students learn with curiosity, think independently, and grow into confident, responsible and compassionate individuals. Alongside a strong CBSE-pattern curriculum, we place equal emphasis on discipline, good manners, sports, cultural activities and the timeless values of our Indian heritage.",
   "Our dedicated teachers work tirelessly to make learning meaningful and joyful. They know each student personally, encourage them through challenges and celebrate every achievement, big or small. From our youngest learners in Nursery to our students preparing for their Class 10 board examinations, each child receives the attention and guidance they deserve.",
   "Education is a partnership. A child flourishes when the school and the family walk together. I warmly invite parents to stay involved, share their thoughts with us and support their children's learning at home.",
   "To my dear students: work hard, stay honest, respect your elders and never stop asking questions. Remember that true success lies not only in marks but in becoming a good human being.",
