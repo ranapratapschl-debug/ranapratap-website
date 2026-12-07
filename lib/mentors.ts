@@ -64,7 +64,7 @@ function isOurImage(src: string) {
   return (src.startsWith("/") && !src.startsWith("//")) || /\.blob\.vercel-storage\.com\//.test(src);
 }
 
-/** Download a pasted photo link, crop/resize it and store it. Returns the URL to save. */
+/** Download a pasted photo link and store it. Returns the URL to save. */
 async function storePhotoFromLink(link: string, who: string): Promise<string> {
   let input: Buffer;
   try {
@@ -72,6 +72,11 @@ async function storePhotoFromLink(link: string, who: string): Promise<string> {
   } catch (e) {
     throw new UploadError(`Photo for ${who}: ${e instanceof Error ? e.message : String(e)}`);
   }
+  return storeMentorPhoto(input, who);
+}
+
+/** Resize an image (uploaded or downloaded) to WebP and store it. Returns the URL to save. */
+export async function storeMentorPhoto(input: Buffer, who = "this mentor"): Promise<string> {
   const output = await sharp(input)
     .rotate()
     .resize({ width: 800, height: 800, fit: "inside", withoutEnlargement: true })

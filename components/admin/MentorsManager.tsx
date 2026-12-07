@@ -2,7 +2,29 @@
 
 /* eslint-disable @next/next/no-img-element -- admin previews of pasted links */
 import { useEffect, useState } from "react";
-import { Plus, Trash2, ArrowUp, ArrowDown, AlertCircle, CheckCircle, Loader2, ImageOff } from "lucide-react";
+import { Plus, Trash2, ArrowUp, ArrowDown, AlertCircle, CheckCircle, Loader2, ImageOff, Upload } from "lucide-react";
+
+/** Shrink a photo on the device (max 1200px, JPEG) so uploads stay well under the 4 MB limit. */
+function shrinkImage(file: File): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    const src = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(src);
+      const scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not process that image."))), "image/jpeg", 0.88);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(src);
+      reject(new Error(`"${file.name}" is not a readable image.`));
+    };
+    img.src = src;
+  });
+}
 
 interface Mentor {
   id: string;
@@ -56,6 +78,31 @@ export default function MentorsManager({ token }: { token: string }) {
     change(mentors.filter((_, j) => j !== i));
   };
 
+  const [uploading, setUploading] = useState<number | null>(null);
+
+  const uploadPhoto = async (i: number, file: File | undefined) => {
+    if (!file) return;
+    setUploading(i);
+    setMessage(null);
+    try {
+      const form = new FormData();
+      form.append("file", await shrinkImage(file), "photo.jpg");
+      const res = await fetch("/api/mentors/photo", {
+        method: "POST",
+        headers: { "x-admin-token": token },
+        body: form,
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || `Upload failed (${res.status}).`);
+      update(i, { image: body.url });
+      setMessage({ type: "ok", text: "Photo uploaded. Click \"Save changes\" to publish it." });
+    } catch (e) {
+      setMessage({ type: "error", text: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setUploading(null);
+    }
+  };
+
   const save = async () => {
     const missing = mentors.findIndex((m) => !m.name.trim());
     if (missing >= 0) {
@@ -90,15 +137,16 @@ export default function MentorsManager({ token }: { token: string }) {
         <div>
           <h1 className="text-[#142B4A] font-bold text-2xl">From Mentor Desk</h1>
           <p className="text-gray-500 text-sm mt-1 max-w-2xl">
-            Edit the leadership cards on the homepage. For a photo, paste a direct image link
-            (right-click the photo and choose &quot;Copy image address&quot;). It is downloaded and
-            stored when you save, so it keeps working even if the original is removed.
+            Edit the leadership cards on the homepage. For a photo, upload one from this device, or
+            paste a direct image link (right-click the photo and choose &quot;Copy image address&quot;).
+            Linked photos are downloaded and stored when you save, so they keep working even if the
+            original is removed.
           </p>
         </div>
         <button
           type="button"
           onClick={save}
-          disabled={saving || !dirty}
+          disabled={saving || !dirty || uploading !== null}
           className="flex items-center gap-2 bg-[#E99A35] text-white font-semibold text-sm rounded-lg px-5 py-2.5 disabled:opacity-50"
         >
           {saving && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -161,6 +209,24 @@ export default function MentorsManager({ token }: { token: string }) {
                     placeholder="Education is the most powerful weapon…" className={`${field} resize-y`} />
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2">
+                  <label
+                    className={`sm:self-end shrink-0 flex items-center justify-center gap-1.5 bg-[#142B4A] text-white text-xs font-semibold rounded-lg px-4 py-2.5 cursor-pointer hover:bg-[#1e3a5f] ${
+                      uploading !== null ? "opacity-50 pointer-events-none" : ""
+                    }`}
+                  >
+                    {uploading === i ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                    {uploading === i ? "Uploading…" : "Upload from device"}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      onChange={(e) => {
+                        uploadPhoto(i, e.target.files?.[0]);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                  <span className="hidden sm:block self-end pb-2.5 text-xs text-gray-400">or</span>
                   <label className="block flex-1">
                     <span className="block text-xs font-semibold text-gray-500 mb-1">Photo link</span>
                     <input type="url" value={m.image ?? ""} onChange={(e) => update(i, { image: e.target.value.trim() || null })}

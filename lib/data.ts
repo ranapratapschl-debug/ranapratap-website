@@ -59,6 +59,12 @@ export const MENTORS: { role: string; name: string; title: string; quote: string
     quote: "Teachers open the door, but you must enter by yourself.",
   },
   {
+    role: "Principal's Message",
+    name: "Mrs. Poonam Sishodia",
+    title: "Principal",
+    quote: "Education is one thing no one can take away from you.",
+  },
+  {
     role: "Vice President",
     name: "Dr. Prashant Kumar Singh",
     title: "Vice President",
@@ -75,12 +81,6 @@ export const MENTORS: { role: string; name: string; title: string; quote: string
     name: "Mr. Bhanu Pratap Singh",
     title: "Chairman",
     quote: "Education is the most powerful weapon which you can use to change the world.",
-  },
-  {
-    role: "Principal's Message",
-    name: "Mrs. Poonam Sishodia",
-    title: "Principal",
-    quote: "Education is one thing no one can take away from you.",
   },
 ];
 
