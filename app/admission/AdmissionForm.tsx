@@ -83,7 +83,7 @@ export default function AdmissionForm() {
   }
 
   return (
-    <div className="bg-white rounded-2xl p-8 border border-[#142B4A]/8">
+    <div className="bg-white rounded-2xl p-5 sm:p-8 border border-[#142B4A]/8">
       <h2 className="font-serif text-xl font-bold text-[#142B4A] mb-6">
         Admission Enquiry Form
       </h2>
@@ -99,7 +99,7 @@ export default function AdmissionForm() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* Student Name + DOB */}
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label className="block text-xs font-semibold text-[#142B4A] mb-1.5 uppercase tracking-wide">
               Student's Full Name <span className="text-red-500">*</span>
@@ -130,7 +130,7 @@ export default function AdmissionForm() {
         </div>
 
         {/* Gender + Class */}
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label className="block text-xs font-semibold text-[#142B4A] mb-1.5 uppercase tracking-wide">
               Gender <span className="text-red-500">*</span>
@@ -186,7 +186,7 @@ export default function AdmissionForm() {
         </div>
 
         {/* Contact + WhatsApp */}
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label className="block text-xs font-semibold text-[#142B4A] mb-1.5 uppercase tracking-wide">
               Contact Number <span className="text-red-500">*</span>
@@ -227,7 +227,7 @@ export default function AdmissionForm() {
         </div>
 
         {/* Email + Previous school */}
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label className="block text-xs font-semibold text-[#142B4A] mb-1.5 uppercase tracking-wide">
               Email Address

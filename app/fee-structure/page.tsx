@@ -85,7 +85,7 @@ export default function FeeStructurePage() {
             </table>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {/* Payment methods */}
             <div className="bg-white rounded-2xl p-8 border border-[#142B4A]/8">
               <div className="flex items-center gap-3 mb-5">
@@ -140,7 +140,7 @@ export default function FeeStructurePage() {
             <h3 className="font-serif text-lg font-bold text-[#142B4A] mb-5">
               Fee-Related Instructions
             </h3>
-            <div className="grid md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {INSTRUCTIONS.map((inst, i) => (
                 <div key={i} className="flex items-start gap-3">
                   <div className="w-5 h-5 rounded-full bg-[#142B4A] text-white text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">

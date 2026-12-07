@@ -110,11 +110,11 @@ function NoticeCard({ notice }: { notice: PublicNotice }) {
 
   return (
     <div
-      className={`bg-white rounded-xl p-6 border border-[#142B4A]/8 card-hover ${
+      className={`bg-white rounded-xl p-4 sm:p-6 border border-[#142B4A]/8 card-hover ${
         notice.pinned ? "border-l-4 border-l-[#E99A35]" : ""
       }`}
     >
-      <div className="flex items-start gap-4">
+      <div className="flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-4">
         <div className="shrink-0 mt-1">
           {notice.pinned ? (
             <Pin className="w-5 h-5 text-[#E99A35]" />
@@ -122,7 +122,7 @@ function NoticeCard({ notice }: { notice: PublicNotice }) {
             <div className="w-2.5 h-2.5 rounded-full bg-[#E99A35]/60 mt-1.5" />
           )}
         </div>
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             {notice.pinned && <span className="notice-pinned">Pinned</span>}
             <span
@@ -134,7 +134,7 @@ function NoticeCard({ notice }: { notice: PublicNotice }) {
           <h3 className="font-semibold text-[#142B4A] text-base">{notice.title}</h3>
           <p className="text-[#252B32]/65 text-sm mt-2 leading-relaxed">{notice.description}</p>
         </div>
-        <div className="shrink-0 text-right flex flex-col items-end gap-2">
+        <div className="w-full sm:w-auto shrink-0 sm:text-right flex sm:flex-col items-center sm:items-end justify-between gap-2 pl-8 sm:pl-0">
           <div className="flex items-center gap-1.5 text-[#252B32]/50 text-xs">
             <Calendar className="w-3.5 h-3.5" />
             {formatDate(notice.date)}

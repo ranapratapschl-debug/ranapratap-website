@@ -21,7 +21,7 @@ export default function FounderMessagePage() {
 
       <section className="section-padding bg-[#FAF7F0]">
         <div className="container-custom max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-3 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
             {/* Profile */}
             <div className="lg:col-span-1">
               <div className="bg-white rounded-2xl p-6 border border-[#142B4A]/8 text-center lg:sticky lg:top-24">
@@ -47,7 +47,7 @@ export default function FounderMessagePage() {
                 ))}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#142B4A]/8 grid sm:grid-cols-3 gap-4">
+              <div className="mt-8 pt-6 border-t border-[#142B4A]/8 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
                   { name: FOUNDER_MESSAGE.founder, role: "Founder (1982)" },
                   { name: FOUNDER_MESSAGE.chairman, role: "Chairman" },

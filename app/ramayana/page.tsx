@@ -129,7 +129,7 @@ export default function RamayanPage() {
             subtitle="Each story from the Ramayana becomes a window into a universal human value."
             light
           />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {LIFE_LESSONS.map(({ emoji, value, lesson }) => (
               <div
                 key={value}
@@ -147,7 +147,7 @@ export default function RamayanPage() {
       {/* Our Programme */}
       <section className="section-padding bg-[#FAF7F0]">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div>
               <span className="text-[#E99A35] font-semibold text-sm uppercase tracking-widest">
                 Our Initiative
@@ -216,7 +216,7 @@ export default function RamayanPage() {
             title="Festivals That Bring Heritage to Life"
             subtitle="Our school calendar includes rich celebrations of Indian festivals that allow students to experience, not just study, their heritage."
           />
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { name: "Diwali", desc: "Festival of light, knowledge and inner radiance" },
               { name: "Navratri", desc: "Nine nights honouring courage, creativity and devotion" },

@@ -41,7 +41,7 @@ export default function PrincipalMessagePage() {
 
       <section className="section-padding bg-[#FAF7F0]">
         <div className="container-custom max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-3 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
             {/* Profile card */}
             <div className="lg:col-span-1">
               <div className="bg-white rounded-2xl p-8 border border-[#142B4A]/8 text-center sticky top-24">

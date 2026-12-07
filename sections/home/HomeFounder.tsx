@@ -7,7 +7,7 @@ export default function HomeFounder() {
   return (
     <section className="bg-white section-pad">
       <div className="container-custom">
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
 
           {/* Left: founder portrait */}
           <div className="lg:col-span-2 relative order-last lg:order-first max-w-sm mx-auto w-full">

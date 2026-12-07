@@ -41,7 +41,7 @@ export default function HomeMentors() {
           <span className="heading-line center" />
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {mentors === null &&
             [0, 1, 2].map((i) => <div key={i} className="shimmer-load rounded-2xl" style={{ height: "420px" }} />)}
           {(mentors ?? []).map((m) => (

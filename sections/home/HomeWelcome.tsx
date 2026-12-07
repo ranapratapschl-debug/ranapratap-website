@@ -12,7 +12,7 @@ export default function HomeWelcome() {
   return (
     <section className="bg-white section-pad">
       <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
           {/* Left — visual */}
           <div className="relative order-last lg:order-first">

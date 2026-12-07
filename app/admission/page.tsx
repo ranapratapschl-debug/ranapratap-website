@@ -44,9 +44,9 @@ export default function AdmissionPage() {
 
       <section className="section-padding bg-[#FAF7F0]">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
             {/* Why choose us */}
-            <div className="lg:col-span-1 space-y-6">
+            <div className="lg:col-span-1 space-y-6 min-w-0">
               <div>
                 <h2 className="font-serif text-2xl font-bold text-[#142B4A] mb-3">
                   Why Choose Our School?
@@ -87,7 +87,7 @@ export default function AdmissionPage() {
             </div>
 
             {/* Form */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 min-w-0">
               <AdmissionForm />
             </div>
           </div>

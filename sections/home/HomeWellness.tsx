@@ -29,7 +29,7 @@ export default function HomeWellness() {
   return (
     <section className="section-padding bg-[#FAF7F0]">
       <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Visual panel */}
           <div className="relative">
             <div className="rounded-2xl overflow-hidden bg-gradient-to-br from-[#315C46] to-[#142B4A] h-80 md:h-[460px] flex items-center justify-center">

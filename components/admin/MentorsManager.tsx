@@ -186,7 +186,7 @@ export default function MentorsManager({ token }: { token: string }) {
 
               {/* Fields */}
               <div className="flex-1 min-w-0 space-y-3">
-                <div className="grid sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <label className="block sm:col-span-1">
                     <span className="block text-xs font-semibold text-gray-500 mb-1">Name *</span>
                     <input value={m.name} maxLength={100} onChange={(e) => update(i, { name: e.target.value })}

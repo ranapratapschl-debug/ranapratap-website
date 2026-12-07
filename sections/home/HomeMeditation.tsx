@@ -29,7 +29,7 @@ export default function HomeMeditation() {
           subtitle="Our dedicated Meditation Centre runs structured, age-appropriate programmes that help students develop focus, calm and self-awareness."
         />
 
-        <div className="grid lg:grid-cols-3 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           {/* Programme list */}
           <div className="lg:col-span-1 bg-white rounded-2xl p-7 border border-[#142B4A]/8">
             <h3 className="font-serif text-lg font-bold text-[#142B4A] mb-5">Our Programmes</h3>

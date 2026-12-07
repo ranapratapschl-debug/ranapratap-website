@@ -66,7 +66,7 @@ export default function FacilitiesPage() {
             subtitle="From smart classrooms to a dedicated meditation centre — every facility reflects our commitment to holistic education."
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {FACILITIES.map((facility) => {
               const Icon = ICON_COMPONENTS[facility.icon] || Monitor;
               const bgColor = facility.color === "navy" ? "#142B4A" : "#315C46";

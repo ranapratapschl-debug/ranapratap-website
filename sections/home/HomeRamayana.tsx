@@ -17,7 +17,7 @@ export default function HomeRamayana() {
   return (
     <section className="section-padding bg-[#142B4A]">
       <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           {/* Values */}
           <div>
             <SectionHeading

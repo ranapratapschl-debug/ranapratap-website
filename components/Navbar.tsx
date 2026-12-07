@@ -121,7 +121,7 @@ export default function Navbar() {
             </Link>
 
             {/* ── DESKTOP NAV LINKS ── */}
-            <div className="nav-desktop" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <div className="nav-desktop" style={{ alignItems: "center", gap: "6px" }}>
               {NAV.map((link) => {
                 const isActive = pathname === link.href || (link.children?.some(c => c.href === pathname));
                 const isAdmissions = link.label === "Admissions";
@@ -264,7 +264,10 @@ export default function Navbar() {
           width: "min(300px, 86vw)", background: "#fff",
           boxShadow: "-4px 0 28px rgba(0,0,0,0.14)",
           transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
-          transition: "transform 0.3s cubic-bezier(0.4,0,0.2,1)",
+          visibility: mobileOpen ? "visible" : "hidden",
+          transition: mobileOpen
+            ? "transform 0.3s cubic-bezier(0.4,0,0.2,1)"
+            : "transform 0.3s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.3s",
           overflowY: "auto", fontFamily: "Inter,system-ui,sans-serif",
         }}
       >

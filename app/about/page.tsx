@@ -32,7 +32,7 @@ export default function AboutPage() {
       {/* Introduction */}
       <section className="section-padding bg-[#FAF7F0]">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div>
               <span className="text-[#E99A35] font-semibold text-sm uppercase tracking-widest">
                 Our School
@@ -78,7 +78,7 @@ export default function AboutPage() {
       {/* Vision & Mission */}
       <section className="section-padding bg-[#142B4A]">
         <div className="container-custom">
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-white/8 border border-white/12 rounded-2xl p-6 sm:p-10">
               <div className="w-12 h-12 rounded-full bg-[#E99A35]/20 flex items-center justify-center mb-6">
                 <span className="text-2xl">🎯</span>

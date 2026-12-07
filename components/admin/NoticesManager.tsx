@@ -127,7 +127,7 @@ export default function NoticesManager({ token }: { token: string }) {
               placeholder="e.g. School closed on 15 August" className={field} />
           </label>
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block">
               <span className="block text-xs font-semibold text-gray-500 mb-1">Category</span>
               <select value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })} className={field}>

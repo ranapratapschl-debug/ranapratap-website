@@ -45,7 +45,7 @@ export default function ContactPage() {
 
       <section className="section-padding bg-[#FAF7F0]">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Contact info */}
             <div className="space-y-5">
               {[
@@ -130,7 +130,7 @@ export default function ContactPage() {
                     Send a Message
                   </h2>
                   <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid sm:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label className="block text-xs font-semibold text-[#142B4A] mb-1.5 uppercase tracking-wide">
                           Your Name *
@@ -159,7 +159,7 @@ export default function ContactPage() {
                         />
                       </div>
                     </div>
-                    <div className="grid sm:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label className="block text-xs font-semibold text-[#142B4A] mb-1.5 uppercase tracking-wide">
                           Email Address

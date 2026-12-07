@@ -120,7 +120,7 @@ export default function MeditationPage() {
       {/* Philosophy + photos */}
       <section className="section-padding bg-[#315C46]">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div>
               <span className="text-[#E99A35] font-semibold text-sm uppercase tracking-widest">
                 Philosophy
@@ -172,7 +172,7 @@ export default function MeditationPage() {
             title="Meditation & Wellness Programmes"
             subtitle="Structured, age-appropriate programmes that run throughout the school calendar."
           />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PROGRAMMES.map(({ Icon, title, desc, time }) => (
               <div key={title} className="bg-white rounded-2xl p-7 border border-[#142B4A]/8 card-hover group">
                 <div className="flex items-start justify-between mb-5">

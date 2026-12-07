@@ -47,6 +47,8 @@ next-env.d.ts
 # Local diagnostic output
 /*.txt
 /*.log
+/shots/
+/.chrome-shots/
 
 # Enquiry data
 /data/
