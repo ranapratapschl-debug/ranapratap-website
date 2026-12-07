@@ -3,16 +3,11 @@
 import { useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
-import { NOTICES, NOTICE_CATEGORIES } from "@/lib/data";
+import { NOTICE_CATEGORIES } from "@/lib/data";
+import { formatNoticeDate, useNotices, type PublicNotice } from "@/lib/useNotices";
 import { Pin, Calendar, Download, Filter } from "lucide-react";
 
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
+const formatDate = (d: string) => formatNoticeDate(d, "long");
 
 const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
   examination: { bg: "bg-red-100", text: "text-red-700" },
@@ -24,11 +19,11 @@ const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
 
 export default function NoticeBoardPage() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const notices = useNotices();
+  const all = notices ?? [];
 
   const filtered =
-    activeCategory === "all"
-      ? NOTICES
-      : NOTICES.filter((n) => n.category === activeCategory);
+    activeCategory === "all" ? all : all.filter((n) => n.category === activeCategory);
 
   const pinned = filtered.filter((n) => n.pinned);
   const regular = filtered.filter((n) => !n.pinned);
@@ -92,6 +87,10 @@ export default function NoticeBoardPage() {
                   <NoticeCard key={notice.id} notice={notice} />
                 ))}
               </div>
+            ) : notices === null ? (
+              <div className="space-y-3">
+                {[0, 1, 2].map((i) => <div key={i} className="shimmer-load rounded-xl h-24" />)}
+              </div>
             ) : pinned.length === 0 ? (
               <div className="text-center py-16">
                 <div className="text-4xl mb-4">📋</div>
@@ -105,7 +104,7 @@ export default function NoticeBoardPage() {
   );
 }
 
-function NoticeCard({ notice }: { notice: (typeof NOTICES)[0] }) {
+function NoticeCard({ notice }: { notice: PublicNotice }) {
   const colors =
     CATEGORY_COLORS[notice.category] || { bg: "bg-gray-100", text: "text-gray-700" };
 
@@ -140,9 +139,11 @@ function NoticeCard({ notice }: { notice: (typeof NOTICES)[0] }) {
             <Calendar className="w-3.5 h-3.5" />
             {formatDate(notice.date)}
           </div>
-          {notice.hasAttachment && (
+          {notice.attachmentUrl && (
             <a
-              href={notice.attachmentUrl || "#"}
+              href={notice.attachmentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-1.5 bg-[#FAF7F0] border border-[#E99A35]/30 text-[#E99A35] hover:bg-[#E99A35] hover:text-white px-3 py-1.5 rounded text-xs font-medium transition-colors"
             >
               <Download className="w-3 h-3" />

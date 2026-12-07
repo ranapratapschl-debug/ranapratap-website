@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Users, FileText, Bell, LogOut, Eye, Images, Megaphone } from "lucide-react";
 import HighlightsManager from "@/components/admin/HighlightsManager";
 import BulletinManager from "@/components/admin/BulletinManager";
+import NoticesManager from "@/components/admin/NoticesManager";
 
 interface Enquiry {
   id: string;
@@ -267,17 +268,7 @@ export default function AdminPage() {
           </div>
         )}
 
-        {activeTab === "notices" && (
-          <div>
-            <h1 className="text-[#142B4A] font-bold text-2xl font-serif mb-4">Notices Management</h1>
-            <div className="bg-white rounded-xl p-8 border border-gray-100 text-center">
-              <Bell className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-400 text-sm">
-                Notice management module. Edit notices in <code className="bg-gray-100 px-2 py-0.5 rounded">lib/data.ts</code> or connect to a database for live editing.
-              </p>
-            </div>
-          </div>
-        )}
+        {activeTab === "notices" && <NoticesManager token={token} />}
 
         {activeTab === "content" && (
           <div>
