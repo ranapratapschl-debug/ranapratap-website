@@ -41,14 +41,11 @@ export default function Footer() {
       <div className="bg-gradient-to-r from-[#E99A35] to-[#c47d1c]">
         <div className="container-custom py-8 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <div style={{ position: "relative", width: "48px", height: "48px", flexShrink: 0 }} className="hidden sm:block">
-              <Image
-                src="/logo-emblem.png"
-                alt="School emblem"
-                fill
-                sizes="48px"
-                style={{ objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.8 }}
-              />
+            <div
+              style={{ position: "relative", width: "60px", height: "60px", flexShrink: 0, borderRadius: "50%", overflow: "hidden", background: "#fff", border: "2px solid rgba(255,255,255,0.9)", boxShadow: "0 4px 14px rgba(0,0,0,0.18)" }}
+              className="hidden sm:block"
+            >
+              <Image src="/logo-emblem.png" alt="School emblem" fill sizes="60px" style={{ objectFit: "cover" }} />
             </div>
             <div>
               <h3 className="text-white text-lg font-bold font-serif leading-tight">
@@ -73,15 +70,19 @@ export default function Footer() {
 
         {/* Brand column with real banner logo */}
         <div>
-          <Link href="/" className="inline-block mb-5 group">
-            <div style={{ position: "relative", width: "210px", height: "70px" }}>
-              <Image
-                src="/logo-banner.png"
-                alt="Rana Pratap Hr Sec School"
-                fill
-                sizes="210px"
-                style={{ objectFit: "contain", objectPosition: "left", filter: "brightness(0) invert(1)", opacity: 0.9 }}
-              />
+          <Link href="/" className="inline-flex items-center gap-3 mb-5 group">
+            <div
+              style={{ position: "relative", width: "68px", height: "68px", flexShrink: 0, borderRadius: "50%", overflow: "hidden", background: "#fff", border: "2px solid #E99A35", boxShadow: "0 4px 16px rgba(233,154,53,0.3)" }}
+            >
+              <Image src="/logo-emblem.png" alt="Rana Pratap Hr Sec School emblem" fill sizes="68px" style={{ objectFit: "cover" }} />
+            </div>
+            <div className="leading-tight">
+              <div className="text-white font-bold uppercase" style={{ fontSize: "15px", letterSpacing: "0.02em" }}>
+                Rana Pratap Hr Sec School
+              </div>
+              <div className="text-[#E99A35] font-medium uppercase mt-1" style={{ fontSize: "10.5px", letterSpacing: "0.12em" }}>
+                English Medium · Ghaziabad
+              </div>
             </div>
           </Link>
           <p className="text-white/55 text-sm leading-relaxed mb-5">
@@ -206,14 +207,8 @@ export default function Footer() {
       <div className="border-t border-white/8">
         <div className="container-custom py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div style={{ position: "relative", width: "28px", height: "28px", opacity: 0.5, flexShrink: 0 }}>
-              <Image
-                src="/logo-emblem.png"
-                alt="Emblem"
-                fill
-                sizes="28px"
-                style={{ objectFit: "contain", filter: "brightness(0) invert(1)" }}
-              />
+            <div style={{ position: "relative", width: "28px", height: "28px", flexShrink: 0, borderRadius: "50%", overflow: "hidden", background: "#fff" }}>
+              <Image src="/logo-emblem.png" alt="" fill sizes="28px" style={{ objectFit: "cover" }} />
             </div>
             <p className="text-white/35 text-xs">
               © {new Date().getFullYear()} Rana Pratap Hr Sec School, Ghaziabad. All rights reserved.

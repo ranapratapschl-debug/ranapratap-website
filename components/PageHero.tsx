@@ -22,13 +22,8 @@ export default function PageHero({ eyebrow, title, subtitle, crumbs }: PageHeroP
         {crumbs && (
           <div className="flex items-center justify-between mb-6">
             <Breadcrumb crumbs={crumbs} />
-            <div className="relative w-10 h-10 opacity-30 shrink-0 hidden sm:block">
-              <Image
-                src="/logo-emblem.png"
-                alt="School emblem"
-                fill
-                className="object-contain brightness-0 invert"
-              />
+            <div className="relative w-12 h-12 shrink-0 hidden sm:block rounded-full overflow-hidden bg-white border-2 border-[#E99A35]/70 shadow-lg">
+              <Image src="/logo-emblem.png" alt="School emblem" fill sizes="48px" className="object-cover" />
             </div>
           </div>
         )}

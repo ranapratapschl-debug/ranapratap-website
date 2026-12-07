@@ -109,13 +109,8 @@ export default function AdminPage() {
       {/* Sidebar (top bar on phones) */}
       <aside className="w-full md:w-60 bg-[#142B4A] md:min-h-screen flex flex-col shrink-0">
         <div className="p-5 border-b border-white/10 flex items-center gap-3">
-          <div className="relative w-9 h-9 shrink-0">
-            <Image
-              src="/logo-emblem.png"
-              alt="School emblem"
-              fill
-              className="object-contain brightness-0 invert opacity-80"
-            />
+          <div className="relative w-9 h-9 shrink-0 rounded-full overflow-hidden bg-white">
+            <Image src="/logo-emblem.png" alt="School emblem" fill sizes="36px" className="object-cover" />
           </div>
           <div>
             <div className="text-white font-bold font-serif text-xs leading-tight">RPHSS Admin</div>
