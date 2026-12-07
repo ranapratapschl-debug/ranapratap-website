@@ -19,50 +19,56 @@ export default function HomeMentors() {
           <span className="heading-line center" />
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {MENTORS.map((m) => (
             <figure
               key={m.name}
-              className="card-hover relative bg-white rounded-2xl p-7 flex flex-col"
-              style={{ border: "1px solid rgba(20,43,74,0.08)", boxShadow: "0 4px 20px rgba(20,43,74,0.05)" }}
+              className="card-hover relative bg-white rounded-2xl overflow-hidden flex flex-col"
+              style={{ border: "1px solid rgba(20,43,74,0.08)", boxShadow: "0 4px 20px rgba(20,43,74,0.06)" }}
             >
-              <span
-                className="self-start text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-5"
-                style={{ background: "rgba(233,154,53,0.12)", color: "#c47d1c" }}
+              {/* Large portrait */}
+              <div
+                className="relative w-full"
+                style={{ aspectRatio: "4 / 3.4", background: "linear-gradient(135deg, #142B4A 0%, #1e3a5f 55%, #315C46 100%)" }}
               >
-                {m.role}
-              </span>
-
-              <Quote aria-hidden="true" className="w-7 h-7 text-[#E99A35]/35 mb-2" />
-              <blockquote className="flex-1 text-[#142B4A] leading-relaxed mb-6" style={{ fontSize: "16px", fontStyle: "italic" }}>
-                &ldquo;{m.quote}&rdquo;
-              </blockquote>
-
-              <figcaption className="flex items-center gap-3 pt-5" style={{ borderTop: "1px solid #f0f0f0" }}>
                 {m.image ? (
                   <img
                     src={m.image}
                     alt={m.name}
-                    width={48}
-                    height={48}
-                    className="w-12 h-12 rounded-full object-cover shrink-0"
-                    style={{ border: "2px solid #E99A35", objectPosition: "center top" }}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition: "center 20%" }}
                     loading="lazy"
                   />
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="w-12 h-12 rounded-full shrink-0 flex items-center justify-center text-white font-bold"
-                    style={{ background: "linear-gradient(135deg, #142B4A 0%, #315C46 100%)", fontSize: "15px" }}
+                    className="absolute inset-0 flex items-center justify-center text-white/90 font-bold"
+                    style={{ fontSize: "clamp(56px, 9vw, 84px)", letterSpacing: "0.04em" }}
                   >
                     {initials(m.name)}
                   </div>
                 )}
-                <div>
-                  <div className="font-bold text-[#142B4A]" style={{ fontSize: "14.5px" }}>{m.name}</div>
-                  <div className="text-[#E99A35] font-medium" style={{ fontSize: "12.5px" }}>{m.title}</div>
-                </div>
-              </figcaption>
+                {/* Fade so the role label stays readable on photos */}
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
+                <span
+                  className="absolute left-4 bottom-4 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full text-white"
+                  style={{ background: "#E99A35", boxShadow: "0 4px 12px rgba(0,0,0,0.2)" }}
+                >
+                  {m.role}
+                </span>
+              </div>
+
+              {/* Name + quote */}
+              <div className="p-6 flex flex-col flex-1">
+                <figcaption className="mb-3">
+                  <div className="font-bold text-[#142B4A]" style={{ fontSize: "17px" }}>{m.name}</div>
+                  <div className="text-[#E99A35] font-medium" style={{ fontSize: "13px" }}>{m.title}</div>
+                </figcaption>
+                <Quote aria-hidden="true" className="w-6 h-6 text-[#E99A35]/35 mb-1" />
+                <blockquote className="text-[#252B32]/80 leading-relaxed" style={{ fontSize: "15px", fontStyle: "italic" }}>
+                  &ldquo;{m.quote}&rdquo;
+                </blockquote>
+              </div>
             </figure>
           ))}
         </div>
