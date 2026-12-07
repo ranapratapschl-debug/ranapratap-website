@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Users, FileText, Bell, LogOut, Eye, Images, Megaphone } from "lucide-react";
+import { Users, FileText, Bell, LogOut, Eye, Images, Megaphone, UserCircle } from "lucide-react";
 import HighlightsManager from "@/components/admin/HighlightsManager";
 import BulletinManager from "@/components/admin/BulletinManager";
 import NoticesManager from "@/components/admin/NoticesManager";
+import MentorsManager from "@/components/admin/MentorsManager";
 
 interface Enquiry {
   id: string;
@@ -121,6 +122,7 @@ export default function AdminPage() {
           {[
             { id: "highlights", label: "Homepage Images", Icon: Images, count: null },
             { id: "bulletin", label: "Bulletin", Icon: Megaphone, count: null },
+            { id: "mentors", label: "Mentors", Icon: UserCircle, count: null },
             { id: "enquiries", label: "Enquiries", Icon: Users, count: enquiries.length },
             { id: "notices", label: "Notices", Icon: Bell, count: null },
             { id: "content", label: "Content", Icon: FileText, count: null },
@@ -264,6 +266,7 @@ export default function AdminPage() {
         )}
 
         {activeTab === "notices" && <NoticesManager token={token} />}
+        {activeTab === "mentors" && <MentorsManager token={token} />}
 
         {activeTab === "content" && (
           <div>

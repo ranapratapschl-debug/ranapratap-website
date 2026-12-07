@@ -176,6 +176,11 @@ function checkImageLink(raw: string): URL {
 }
 
 export async function addHighlightFromUrl(raw: string): Promise<Highlight> {
+  return addHighlight(await fetchImageFromLink(raw));
+}
+
+/** Download an image from a public http(s) link, with size/type checks. Shared with mentors. */
+export async function fetchImageFromLink(raw: string): Promise<Buffer> {
   const url = checkImageLink(raw);
 
   let res: Response;
@@ -198,7 +203,7 @@ export async function addHighlightFromUrl(raw: string): Promise<Highlight> {
 
   const data = Buffer.from(await res.arrayBuffer());
   if (data.length > MAX_LINK_BYTES) throw new UploadError("That image is too large (max 15 MB).");
-  return addHighlight(data);
+  return data;
 }
 
 /* ─────────────────────────────────────────
