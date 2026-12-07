@@ -19,7 +19,7 @@ export const SCHOOL_INFO = {
   address: "Block D, Sector 8, Lohia Nagar, Ghaziabad, Uttar Pradesh – 201001",
   phone: "+91 [Contact Number]",
   whatsapp: "+91 [WhatsApp Number]",
-  email: "info@ranapratapschool.edu.in",
+  email: "ranapratapschl@gmail.com",
   mapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d placeholder",
   timings: "Mon – Sat: 8:00 AM to 2:30 PM",
   socialMedia: {
