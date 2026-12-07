@@ -22,9 +22,9 @@ export default function HomePage() {
       <HomeStats />
       <HomeFounder />
       <HomeMentors />
+      <HomeNotices />
       <HomeRamayana />
       <HomeFacilities />
-      <HomeNotices />
       <HomeGallery photos={galleryPhotos} />
       <HomeTestimonials />
       <HomeAdmissionCTA />
