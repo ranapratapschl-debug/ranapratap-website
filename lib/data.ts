@@ -25,7 +25,7 @@ export const SCHOOL_INFO = {
   socialMedia: {
     facebook: "#",
     instagram: "https://www.instagram.com/ranapratapschool.gzb/",
-    youtube: "#",
+    youtube: "https://www.youtube.com/@ranapratapschool",
     twitter: "#",
   },
 };
