@@ -97,10 +97,14 @@ export default function Footer() {
               { Icon: IconInstagram, href: SCHOOL_INFO.socialMedia.instagram, label: "Instagram" },
               { Icon: IconYoutube, href: SCHOOL_INFO.socialMedia.youtube, label: "YouTube" },
               { Icon: IconTwitterX, href: SCHOOL_INFO.socialMedia.twitter, label: "Twitter / X" },
-            ].map(({ Icon, href, label }) => (
+            ]
+              .filter(({ href }) => href && href !== "#") // only show accounts that have a real link
+              .map(({ Icon, href, label }) => (
               <a
                 key={label}
                 href={href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={label}
                 className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#E99A35] flex items-center justify-center transition-all hover:scale-110"
               >

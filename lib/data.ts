@@ -24,7 +24,7 @@ export const SCHOOL_INFO = {
   timings: "Mon – Sat: 8:00 AM to 2:30 PM",
   socialMedia: {
     facebook: "#",
-    instagram: "#",
+    instagram: "https://www.instagram.com/ranapratapschool.gzb/",
     youtube: "#",
     twitter: "#",
   },
