@@ -23,7 +23,7 @@ export const SCHOOL_INFO = {
   mapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d placeholder",
   timings: "Mon – Sat: 8:00 AM to 2:30 PM",
   socialMedia: {
-    facebook: "#",
+    facebook: "https://www.facebook.com/ranapratapschool.lohianagar/",
     instagram: "https://www.instagram.com/ranapratapschool.gzb/",
     youtube: "https://www.youtube.com/@ranapratapschool",
     twitter: "#",
